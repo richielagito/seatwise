@@ -42,6 +42,7 @@ class RfDetrDetector:
         model: str = "base",
         conf: float = 0.4,
         weights_dir: Path = Path("weights"),
+        nms_iou: float = 0.5,
     ) -> None:
         normalized = model.strip().lower()
         if normalized not in _MODEL_VARIANT_ATTRS:
@@ -49,9 +50,12 @@ class RfDetrDetector:
             raise ValueError(f"Unsupported RF-DETR model {model!r}; expected one of: {supported}.")
         if not (0.0 <= conf <= 1.0):
             raise ValueError(f"Confidence threshold must be in [0, 1], got {conf}.")
+        if not (0.0 < nms_iou <= 1.0):
+            raise ValueError(f"NMS IoU threshold must be in (0, 1], got {nms_iou}.")
 
         self.model_name = normalized
         self.conf = float(conf)
+        self.nms_iou = float(nms_iou)
         self.weights_dir = Path(weights_dir)
         self.name = f"RF-DETR {normalized}"
         self._model: Any | None = None
@@ -108,7 +112,10 @@ class RfDetrDetector:
         if detections.confidence is not None:
             mask = mask & (np.asarray(detections.confidence) >= self.conf)
 
-        return detections[mask]
+        filtered = detections[mask]
+        if len(filtered) > 1 and self.nms_iou < 1.0:
+            filtered = filtered.with_nms(threshold=self.nms_iou, class_agnostic=True)
+        return filtered
 
 
 class _KalmanBoxFilter:

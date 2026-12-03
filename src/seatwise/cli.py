@@ -130,6 +130,18 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Minimum person detection confidence (default: 0.4).",
     )
     run_parser.add_argument(
+        "--nms-iou",
+        type=float,
+        default=0.5,
+        help="IoU threshold for non-maximum suppression of duplicate boxes (default: 0.5).",
+    )
+    run_parser.add_argument(
+        "--video-speed",
+        type=float,
+        default=1.0,
+        help="Playback speed multiplier recorded in day.json meta.video.speed (default: 1).",
+    )
+    run_parser.add_argument(
         "--weights-dir",
         type=Path,
         default=Path("weights"),
@@ -202,6 +214,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
         raise ValueError(f"--hysteresis-frames must be >= 1, got {args.hysteresis_frames}.")
     if not (0.0 <= args.reid_threshold <= 1.0):
         raise ValueError(f"--reid-threshold must be in [0, 1], got {args.reid_threshold}.")
+    if not (0.0 < args.nms_iou <= 1.0):
+        raise ValueError(f"--nms-iou must be in (0, 1], got {args.nms_iou}.")
+    if args.video_speed <= 0:
+        raise ValueError(f"--video-speed must be > 0, got {args.video_speed}.")
 
     frame_size, video_fps, _frame_count = probe_video(args.video)
     cfg = load_config(args.zones, frame_size=frame_size)
@@ -213,6 +229,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         model=args.model,
         conf=args.conf,
         weights_dir=args.weights_dir,
+        nms_iou=args.nms_iou,
     )
 
     effective_fps = (
@@ -276,7 +293,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             "src": "video/annotated.mp4",
             "poster": "video/poster.jpg",
             "clock_start": clock_start,
-            "speed": 1,
+            "speed": args.video_speed,
         },
     )
 

@@ -24,107 +24,107 @@
       "src": "video/annotated.mp4",
       "poster": "video/poster.jpg",
       "clock_start": "12:00:00",
-      "speed": 1
+      "speed": 120.0
     },
     "sample_day": true
   },
   "summary": {
-    "entries": 143,
-    "exits": 143,
-    "unique_customers": 113,
-    "avg_visit_s": 745.46,
-    "median_visit_s": 359.0,
-    "avg_seated_s": 1434.38,
-    "seated_share": 0.3147,
+    "entries": 137,
+    "exits": 137,
+    "unique_customers": 120,
+    "avg_visit_s": 866.09,
+    "median_visit_s": 380.0,
+    "avg_seated_s": 1408.13,
+    "seated_share": 0.4088,
     "peak_hour": "12:00",
-    "peak_occupancy": 13,
+    "peak_occupancy": 11,
     "peak_occupancy_at": "12:00",
-    "table_utilization": 0.2365
+    "table_utilization": 0.2993
   },
   "hourly": [
     {
       "hour": "08:00",
-      "entries": 14,
-      "exits": 10,
-      "avg_occupancy": 3.25,
-      "max_occupancy": 5
+      "entries": 11,
+      "exits": 8,
+      "avg_occupancy": 3.75,
+      "max_occupancy": 6
     },
     {
       "hour": "09:00",
-      "entries": 17,
-      "exits": 17,
-      "avg_occupancy": 7.25,
-      "max_occupancy": 8
-    },
-    {
-      "hour": "10:00",
-      "entries": 7,
+      "entries": 12,
       "exits": 10,
-      "avg_occupancy": 3.5,
+      "avg_occupancy": 4.75,
       "max_occupancy": 5
     },
     {
-      "hour": "11:00",
-      "entries": 8,
-      "exits": 7,
-      "avg_occupancy": 2.0,
-      "max_occupancy": 3
-    },
-    {
-      "hour": "12:00",
-      "entries": 44,
-      "exits": 39,
+      "hour": "10:00",
+      "entries": 14,
+      "exits": 15,
       "avg_occupancy": 7.75,
-      "max_occupancy": 13
-    },
-    {
-      "hour": "13:00",
-      "entries": 15,
-      "exits": 21,
-      "avg_occupancy": 7.0,
       "max_occupancy": 9
     },
     {
-      "hour": "14:00",
+      "hour": "11:00",
       "entries": 6,
-      "exits": 7,
+      "exits": 9,
       "avg_occupancy": 2.25,
+      "max_occupancy": 4
+    },
+    {
+      "hour": "12:00",
+      "entries": 37,
+      "exits": 35,
+      "avg_occupancy": 7.25,
+      "max_occupancy": 11
+    },
+    {
+      "hour": "13:00",
+      "entries": 14,
+      "exits": 17,
+      "avg_occupancy": 5.25,
+      "max_occupancy": 7
+    },
+    {
+      "hour": "14:00",
+      "entries": 5,
+      "exits": 5,
+      "avg_occupancy": 1.75,
       "max_occupancy": 3
     },
     {
       "hour": "15:00",
-      "entries": 6,
+      "entries": 7,
       "exits": 6,
-      "avg_occupancy": 2.25,
-      "max_occupancy": 3
+      "avg_occupancy": 3.0,
+      "max_occupancy": 4
     },
     {
       "hour": "16:00",
-      "entries": 13,
-      "exits": 9,
-      "avg_occupancy": 3.75,
-      "max_occupancy": 5
+      "entries": 16,
+      "exits": 11,
+      "avg_occupancy": 5.75,
+      "max_occupancy": 7
     },
     {
       "hour": "17:00",
       "entries": 5,
-      "exits": 8,
-      "avg_occupancy": 3.0,
-      "max_occupancy": 4
+      "exits": 9,
+      "avg_occupancy": 4.5,
+      "max_occupancy": 6
     },
     {
       "hour": "18:00",
-      "entries": 5,
+      "entries": 4,
       "exits": 6,
-      "avg_occupancy": 3.0,
+      "avg_occupancy": 2.25,
       "max_occupancy": 4
     },
     {
       "hour": "19:00",
-      "entries": 3,
-      "exits": 3,
-      "avg_occupancy": 1.5,
-      "max_occupancy": 2
+      "entries": 6,
+      "exits": 5,
+      "avg_occupancy": 2.75,
+      "max_occupancy": 3
     }
   ],
   "occupancy": {
@@ -133,16 +133,16 @@
       {
         "t": "08:00",
         "people": 2,
-        "seated": 0
+        "seated": 1
       },
       {
         "t": "08:15",
-        "people": 2,
+        "people": 3,
         "seated": 2
       },
       {
         "t": "08:30",
-        "people": 5,
+        "people": 6,
         "seated": 3
       },
       {
@@ -152,48 +152,48 @@
       },
       {
         "t": "09:00",
-        "people": 6,
-        "seated": 5
+        "people": 4,
+        "seated": 4
       },
       {
         "t": "09:15",
-        "people": 8,
-        "seated": 6
+        "people": 5,
+        "seated": 5
       },
       {
         "t": "09:30",
-        "people": 8,
-        "seated": 6
+        "people": 5,
+        "seated": 4
       },
       {
         "t": "09:45",
-        "people": 7,
+        "people": 5,
         "seated": 4
       },
       {
         "t": "10:00",
-        "people": 5,
-        "seated": 3
+        "people": 8,
+        "seated": 7
       },
       {
         "t": "10:15",
-        "people": 3,
-        "seated": 3
+        "people": 9,
+        "seated": 8
       },
       {
         "t": "10:30",
-        "people": 3,
-        "seated": 2
+        "people": 8,
+        "seated": 8
       },
       {
         "t": "10:45",
-        "people": 3,
-        "seated": 2
+        "people": 6,
+        "seated": 5
       },
       {
         "t": "11:00",
-        "people": 3,
-        "seated": 1
+        "people": 4,
+        "seated": 3
       },
       {
         "t": "11:15",
@@ -202,18 +202,18 @@
       },
       {
         "t": "11:30",
-        "people": 2,
+        "people": 1,
         "seated": 1
       },
       {
         "t": "11:45",
-        "people": 2,
-        "seated": 2
+        "people": 3,
+        "seated": 1
       },
       {
         "t": "12:00",
-        "people": 13,
-        "seated": 7
+        "people": 11,
+        "seated": 6
       },
       {
         "t": "12:15",
@@ -222,47 +222,47 @@
       },
       {
         "t": "12:30",
-        "people": 7,
-        "seated": 5
+        "people": 8,
+        "seated": 4
       },
       {
         "t": "12:45",
-        "people": 7,
-        "seated": 6
+        "people": 6,
+        "seated": 4
       },
       {
         "t": "13:00",
-        "people": 9,
-        "seated": 6
+        "people": 6,
+        "seated": 4
       },
       {
         "t": "13:15",
-        "people": 9,
-        "seated": 6
+        "people": 6,
+        "seated": 4
       },
       {
         "t": "13:30",
-        "people": 5,
+        "people": 7,
         "seated": 3
       },
       {
         "t": "13:45",
-        "people": 5,
+        "people": 2,
         "seated": 2
       },
       {
         "t": "14:00",
-        "people": 3,
-        "seated": 1
+        "people": 1,
+        "seated": 0
       },
       {
         "t": "14:15",
-        "people": 1,
-        "seated": 1
+        "people": 0,
+        "seated": 0
       },
       {
         "t": "14:30",
-        "people": 2,
+        "people": 3,
         "seated": 0
       },
       {
@@ -272,103 +272,103 @@
       },
       {
         "t": "15:00",
-        "people": 3,
-        "seated": 1
+        "people": 2,
+        "seated": 2
       },
       {
         "t": "15:15",
         "people": 3,
-        "seated": 1
+        "seated": 2
       },
       {
         "t": "15:30",
-        "people": 2,
-        "seated": 0
-      },
-      {
-        "t": "15:45",
-        "people": 1,
-        "seated": 0
-      },
-      {
-        "t": "16:00",
         "people": 4,
         "seated": 3
       },
       {
-        "t": "16:15",
-        "people": 3,
-        "seated": 3
-      },
-      {
-        "t": "16:30",
+        "t": "15:45",
         "people": 3,
         "seated": 2
       },
       {
-        "t": "16:45",
+        "t": "16:00",
         "people": 5,
         "seated": 4
       },
       {
-        "t": "17:00",
-        "people": 4,
+        "t": "16:15",
+        "people": 5,
         "seated": 4
       },
       {
+        "t": "16:30",
+        "people": 7,
+        "seated": 5
+      },
+      {
+        "t": "16:45",
+        "people": 6,
+        "seated": 5
+      },
+      {
+        "t": "17:00",
+        "people": 6,
+        "seated": 5
+      },
+      {
         "t": "17:15",
-        "people": 3,
-        "seated": 2
+        "people": 5,
+        "seated": 4
       },
       {
         "t": "17:30",
-        "people": 2,
-        "seated": 1
-      },
-      {
-        "t": "17:45",
         "people": 3,
-        "seated": 1
-      },
-      {
-        "t": "18:00",
-        "people": 2,
         "seated": 2
       },
       {
-        "t": "18:15",
+        "t": "17:45",
+        "people": 4,
+        "seated": 2
+      },
+      {
+        "t": "18:00",
         "people": 3,
+        "seated": 3
+      },
+      {
+        "t": "18:15",
+        "people": 4,
         "seated": 3
       },
       {
         "t": "18:30",
-        "people": 4,
-        "seated": 3
+        "people": 2,
+        "seated": 2
       },
       {
         "t": "18:45",
-        "people": 3,
-        "seated": 3
-      },
-      {
-        "t": "19:00",
         "people": 0,
         "seated": 0
       },
       {
-        "t": "19:15",
+        "t": "19:00",
         "people": 2,
-        "seated": 1
+        "seated": 2
+      },
+      {
+        "t": "19:15",
+        "people": 3,
+        "seated": 3
       },
       {
         "t": "19:30",
-        "people": 2,
-        "seated": 1
+        "people": 3,
+        "seated": 2
       },
       {
         "t": "19:45",
-        "people": 2,
-        "seated": 1
+        "people": 3,
+        "seated": 2
       }
     ]
   },
@@ -377,52 +377,52 @@
       "id": "t1",
       "label": "Table 1",
       "seats": 4,
-      "utilization": 0.4138,
+      "utilization": 0.4721,
       "bins": [
         0.0,
         0.0,
         0.3326,
-        0.6263,
+        0.0,
+        0.3365,
         1.0,
         1.0,
-        0.5042,
-        0.788,
-        0.0692,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.4013,
-        0.9086,
+        1.0,
+        0.9745,
         0.9053,
+        0.9053,
+        0.9053,
+        0.7484,
+        0.0,
+        0.0,
+        0.0,
+        0.8348,
+        0.917,
+        1.0,
+        0.7858,
+        0.7318,
+        0.0431,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0542,
+        0.8872,
+        0.2632,
+        0.0,
+        0.3216,
+        0.7346,
+        0.5599,
+        0.2291,
         1.0,
         1.0,
         1.0,
-        0.9484,
-        0.8057,
+        1.0,
+        0.9827,
+        0.7757,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.738,
-        0.7983,
-        0.2164,
-        0.2047,
-        0.8439,
-        0.0,
-        0.7896,
-        0.8197,
-        0.8197,
-        0.7177,
-        0.7523,
-        0.443,
         0.0,
         0.3896,
         0.8448,
@@ -433,16 +433,16 @@
       "id": "t2",
       "label": "Table 2",
       "seats": 2,
-      "utilization": 0.2879,
+      "utilization": 0.2296,
       "bins": [
         0.0,
         0.0,
         0.0,
-        0.7658,
+        0.4465,
+        0.8604,
         1.0,
-        1.0,
-        1.0,
-        1.0,
+        0.8421,
+        0.7493,
         0.7207,
         0.7859,
         0.7992,
@@ -451,7 +451,7 @@
         0.7992,
         0.4218,
         0.0,
-        0.0035,
+        0.0022,
         0.0,
         0.0,
         0.0,
@@ -475,10 +475,10 @@
         0.0,
         0.0,
         0.0,
-        0.5819,
-        1.0,
-        1.0,
-        0.6967,
+        0.2751,
+        0.8719,
+        0.2044,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -489,27 +489,9 @@
       "id": "t3",
       "label": "Table 3",
       "seats": 2,
-      "utilization": 0.0725,
+      "utilization": 0.1535,
       "bins": [
         0.0,
-        0.3834,
-        0.8235,
-        0.4776,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.4695,
-        0.7668,
-        0.5572,
         0.0,
         0.0,
         0.0,
@@ -525,6 +507,14 @@
         0.0,
         0.0,
         0.0,
+        0.4696,
+        1.0,
+        1.0,
+        0.2786,
+        0.2247,
+        0.9069,
+        0.9069,
+        0.2076,
         0.0,
         0.0,
         0.0,
@@ -538,32 +528,42 @@
         0.0,
         0.0,
         0.0,
-        0.0
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5364,
+        0.9023,
+        0.2025,
+        0.7302
       ]
     },
     {
       "id": "t4",
       "label": "Table 4",
       "seats": 4,
-      "utilization": 0.0631,
+      "utilization": 0.2742,
       "bins": [
+        0.2721,
+        1.0,
+        1.0,
+        1.0,
+        0.7852,
+        0.424,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        0.8214,
+        1.0,
+        1.0,
+        0.3569,
         0.0,
         0.0,
         0.0101,
         0.8224,
-        0.8048,
+        0.806,
         0.0,
         0.0,
         0.0,
@@ -577,8 +577,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
+        0.6073,
+        0.5011,
         0.1021,
         0.7719,
         0.5189,
@@ -587,9 +587,9 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
+        0.0245,
+        0.7596,
+        0.5773,
         0.0,
         0.0,
         0.0,
@@ -601,43 +601,43 @@
       "id": "bar",
       "label": "Bar counter",
       "seats": 4,
-      "utilization": 0.3453,
+      "utilization": 0.3671,
       "bins": [
         0.0,
-        0.1649,
-        0.7169,
-        0.0,
-        0.0,
-        0.0418,
-        0.817,
-        0.817,
-        1.0,
-        0.8479,
-        0.7699,
-        0.6535,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.0033,
-        0.0111,
+        0.0,
+        0.0,
+        0.0652,
         1.0,
         1.0,
         1.0,
         1.0,
+        0.1547,
+        0.0,
+        0.0,
+        0.0,
+        0.0028,
+        0.0,
+        0.1729,
         1.0,
         1.0,
-        0.8469,
-        0.0997,
+        1.0,
+        1.0,
+        0.1912,
+        0.0,
+        0.0,
         0.0,
         0.0,
         0.7105,
         0.1916,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        0.6606,
+        0.7662,
+        0.7662,
+        1.0,
+        1.0,
         1.0,
         1.0,
         0.8821,
@@ -647,8 +647,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
+        0.3328,
+        0.7234,
         0.0,
         0.0
       ]
@@ -659,35 +659,35 @@
       "label": "<5m",
       "min_s": 0,
       "max_s": 300,
-      "seated": 9,
-      "not_seated": 50
+      "seated": 8,
+      "not_seated": 39
     },
     {
       "label": "5\u201315m",
       "min_s": 300,
       "max_s": 900,
-      "seated": 2,
-      "not_seated": 48
+      "seated": 5,
+      "not_seated": 42
     },
     {
       "label": "15\u201330m",
       "min_s": 900,
       "max_s": 1800,
-      "seated": 14,
+      "seated": 22,
       "not_seated": 0
     },
     {
       "label": "30\u201360m",
       "min_s": 1800,
       "max_s": 3600,
-      "seated": 17,
+      "seated": 16,
       "not_seated": 0
     },
     {
       "label": "60\u201390m",
       "min_s": 3600,
       "max_s": 5400,
-      "seated": 2,
+      "seated": 4,
       "not_seated": 0
     },
     {
@@ -700,13 +700,13 @@
   ],
   "visits": [
     {
-      "id": "S-064",
-      "customer": "C-072",
-      "enter": "08:08:40",
-      "exit": "08:14:44",
-      "duration_s": 364.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-067",
+      "customer": "C-078",
+      "enter": "08:09:21",
+      "exit": "08:58:02",
+      "duration_s": 2921.0,
+      "seated_s": 2110.4,
+      "table": "t4"
     },
     {
       "id": "S-004",
@@ -718,35 +718,26 @@
       "table": null
     },
     {
-      "id": "S-058",
-      "customer": "C-067",
-      "enter": "08:17:32",
-      "exit": "08:19:39",
-      "duration_s": 127.0,
+      "id": "S-068",
+      "customer": "C-079",
+      "enter": "08:17:43",
+      "exit": "08:38:29",
+      "duration_s": 1246.0,
+      "seated_s": 968.28,
+      "table": "t4"
+    },
+    {
+      "id": "S-070",
+      "customer": "C-080",
+      "enter": "08:29:04",
+      "exit": "08:39:48",
+      "duration_s": 644.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-045",
-      "customer": "C-057",
-      "enter": "08:23:01",
-      "exit": "08:53:42",
-      "duration_s": 1841.0,
-      "seated_s": 1516.04,
-      "table": "t3"
-    },
-    {
-      "id": "S-102",
-      "customer": "C-102",
-      "enter": "08:26:56",
-      "exit": "08:43:20",
-      "duration_s": 984.0,
-      "seated_s": 793.59,
-      "table": "bar"
-    },
-    {
-      "id": "S-103",
-      "customer": "C-103",
+      "id": "S-101",
+      "customer": "C-108",
       "enter": "08:30:12",
       "exit": "08:38:23",
       "duration_s": 491.0,
@@ -763,26 +754,17 @@
       "table": "t1"
     },
     {
-      "id": "S-072",
-      "customer": "C-078",
-      "enter": "08:32:28",
-      "exit": "08:34:13",
-      "duration_s": 105.0,
+      "id": "S-058",
+      "customer": "C-069",
+      "enter": "08:33:54",
+      "exit": "08:42:19",
+      "duration_s": 505.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-099",
-      "customer": "C-101",
-      "enter": "08:38:09",
-      "exit": "08:44:15",
-      "duration_s": 366.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-106",
-      "customer": "C-105",
+      "id": "S-104",
+      "customer": "C-110",
       "enter": "08:47:45",
       "exit": "08:56:31",
       "duration_s": 526.0,
@@ -790,17 +772,17 @@
       "table": null
     },
     {
-      "id": "S-056",
-      "customer": "C-066",
-      "enter": "08:47:56",
-      "exit": "09:31:43",
-      "duration_s": 2627.0,
-      "seated_s": 2045.41,
-      "table": "t1"
+      "id": "S-036",
+      "customer": "C-050",
+      "enter": "08:51:09",
+      "exit": "09:23:06",
+      "duration_s": 1917.0,
+      "seated_s": 1505.22,
+      "table": "t4"
     },
     {
-      "id": "S-059",
-      "customer": "C-067",
+      "id": "S-057",
+      "customer": "C-068",
       "enter": "08:52:05",
       "exit": "09:32:09",
       "duration_s": 2404.0,
@@ -808,17 +790,8 @@
       "table": "t2"
     },
     {
-      "id": "S-049",
-      "customer": "C-060",
-      "enter": "08:54:14",
-      "exit": "09:59:44",
-      "duration_s": 3930.0,
-      "seated_s": 3264.31,
-      "table": "t2"
-    },
-    {
-      "id": "S-088",
-      "customer": "C-092",
+      "id": "S-086",
+      "customer": "C-093",
       "enter": "08:57:15",
       "exit": "09:03:50",
       "duration_s": 395.0,
@@ -831,15 +804,6 @@
       "enter": "09:01:13",
       "exit": "09:06:42",
       "duration_s": 329.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-037",
-      "customer": "C-050",
-      "enter": "09:03:20",
-      "exit": "09:08:56",
-      "duration_s": 336.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -880,47 +844,20 @@
       "table": null
     },
     {
-      "id": "S-093",
-      "customer": "C-072",
-      "enter": "09:16:33",
-      "exit": "09:22:58",
-      "duration_s": 385.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-074",
+      "customer": "C-083",
+      "enter": "09:22:24",
+      "exit": "11:12:24",
+      "duration_s": 6600.0,
+      "seated_s": 5974.85,
+      "table": "t1"
     },
     {
-      "id": "S-110",
-      "customer": "C-108",
+      "id": "S-108",
+      "customer": "C-113",
       "enter": "09:26:04",
       "exit": "09:31:14",
       "duration_s": 310.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-043",
-      "customer": "C-055",
-      "enter": "09:29:14",
-      "exit": "09:31:33",
-      "duration_s": 139.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-098",
-      "customer": "C-100",
-      "enter": "09:29:14",
-      "exit": "10:16:26",
-      "duration_s": 2832.0,
-      "seated_s": 2313.77,
-      "table": "bar"
-    },
-    {
-      "id": "S-075",
-      "customer": "C-081",
-      "enter": "09:31:43",
-      "exit": "09:36:08",
-      "duration_s": 265.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -932,24 +869,6 @@
       "duration_s": 1254.0,
       "seated_s": 988.17,
       "table": "t1"
-    },
-    {
-      "id": "S-061",
-      "customer": "C-069",
-      "enter": "09:46:39",
-      "exit": "09:59:20",
-      "duration_s": 761.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-042",
-      "customer": "C-054",
-      "enter": "09:49:09",
-      "exit": "09:55:35",
-      "duration_s": 386.0,
-      "seated_s": 0.0,
-      "table": null
     },
     {
       "id": "S-024",
@@ -970,17 +889,35 @@
       "table": "t2"
     },
     {
-      "id": "S-034",
-      "customer": "C-048",
-      "enter": "09:58:47",
-      "exit": "10:03:42",
-      "duration_s": 295.0,
+      "id": "S-053",
+      "customer": "C-050",
+      "enter": "09:56:45",
+      "exit": "10:05:59",
+      "duration_s": 554.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-078",
-      "customer": "C-084",
+      "id": "S-034",
+      "customer": "C-048",
+      "enter": "09:58:47",
+      "exit": "10:30:37",
+      "duration_s": 1910.0,
+      "seated_s": 1535.88,
+      "table": "bar"
+    },
+    {
+      "id": "S-055",
+      "customer": "C-066",
+      "enter": "10:00:16",
+      "exit": "10:04:51",
+      "duration_s": 275.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-076",
+      "customer": "C-085",
       "enter": "10:03:17",
       "exit": "10:57:44",
       "duration_s": 3267.0,
@@ -988,26 +925,62 @@
       "table": "bar"
     },
     {
-      "id": "S-074",
-      "customer": "C-080",
-      "enter": "10:07:45",
-      "exit": "10:13:01",
-      "duration_s": 316.0,
+      "id": "S-065",
+      "customer": "C-076",
+      "enter": "10:04:54",
+      "exit": "10:50:51",
+      "duration_s": 2757.0,
+      "seated_s": 2523.06,
+      "table": "t4"
+    },
+    {
+      "id": "S-089",
+      "customer": "C-096",
+      "enter": "10:06:14",
+      "exit": "10:43:38",
+      "duration_s": 2244.0,
+      "seated_s": 1939.59,
+      "table": "bar"
+    },
+    {
+      "id": "S-043",
+      "customer": "C-057",
+      "enter": "10:06:25",
+      "exit": "10:08:44",
+      "duration_s": 139.0,
       "seated_s": 0.0,
       "table": null
     },
     {
       "id": "S-047",
-      "customer": "C-058",
-      "enter": "10:08:52",
-      "exit": "10:13:05",
-      "duration_s": 253.0,
+      "customer": "C-029",
+      "enter": "10:09:34",
+      "exit": "10:16:03",
+      "duration_s": 389.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-114",
-      "customer": "C-112",
+      "id": "S-056",
+      "customer": "C-067",
+      "enter": "10:11:00",
+      "exit": "10:31:18",
+      "duration_s": 1218.0,
+      "seated_s": 937.42,
+      "table": "t4"
+    },
+    {
+      "id": "S-071",
+      "customer": "C-081",
+      "enter": "10:13:58",
+      "exit": "10:16:59",
+      "duration_s": 181.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-112",
+      "customer": "C-117",
       "enter": "10:15:15",
       "exit": "11:37:55",
       "duration_s": 4960.0,
@@ -1015,47 +988,56 @@
       "table": "t2"
     },
     {
-      "id": "S-053",
-      "customer": "C-063",
-      "enter": "10:28:06",
-      "exit": "10:35:45",
-      "duration_s": 459.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-044",
-      "customer": "C-056",
-      "enter": "10:45:27",
-      "exit": "10:50:06",
-      "duration_s": 279.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-052",
+      "id": "S-049",
       "customer": "C-062",
-      "enter": "10:51:01",
-      "exit": "10:57:37",
-      "duration_s": 396.0,
+      "enter": "10:16:55",
+      "exit": "10:30:54",
+      "duration_s": 839.0,
+      "seated_s": 611.33,
+      "table": "t4"
+    },
+    {
+      "id": "S-092",
+      "customer": "C-099",
+      "enter": "10:38:00",
+      "exit": "11:02:44",
+      "duration_s": 1484.0,
+      "seated_s": 1259.79,
+      "table": "bar"
+    },
+    {
+      "id": "S-091",
+      "customer": "C-098",
+      "enter": "10:40:27",
+      "exit": "10:46:03",
+      "duration_s": 336.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-081",
-      "customer": "C-087",
+      "id": "S-038",
+      "customer": "C-052",
+      "enter": "10:49:06",
+      "exit": "10:55:41",
+      "duration_s": 395.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-073",
+      "customer": "C-082",
+      "enter": "10:57:56",
+      "exit": "11:03:12",
+      "duration_s": 316.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-079",
+      "customer": "C-088",
       "enter": "11:03:58",
       "exit": "11:06:57",
       "duration_s": 179.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-046",
-      "customer": "C-029",
-      "enter": "11:04:07",
-      "exit": "11:07:32",
-      "duration_s": 205.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -1069,17 +1051,8 @@
       "table": null
     },
     {
-      "id": "S-069",
-      "customer": "C-076",
-      "enter": "11:41:47",
-      "exit": "11:47:46",
-      "duration_s": 359.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-109",
-      "customer": "C-107",
+      "id": "S-107",
+      "customer": "C-112",
       "enter": "11:44:49",
       "exit": "12:14:19",
       "duration_s": 1770.0,
@@ -1087,8 +1060,8 @@
       "table": "t4"
     },
     {
-      "id": "S-082",
-      "customer": "C-088",
+      "id": "S-080",
+      "customer": "C-089",
       "enter": "11:47:47",
       "exit": "11:50:47",
       "duration_s": 180.0,
@@ -1105,21 +1078,21 @@
       "table": null
     },
     {
-      "id": "S-076",
-      "customer": "C-082",
-      "enter": "11:53:21",
-      "exit": "13:43:21",
-      "duration_s": 6600.0,
-      "seated_s": 5974.85,
-      "table": "t1"
+      "id": "S-087",
+      "customer": "C-094",
+      "enter": "11:52:55",
+      "exit": "11:56:03",
+      "duration_s": 188.0,
+      "seated_s": 0.0,
+      "table": null
     },
     {
       "id": "V-001",
       "customer": "C-001",
       "enter": "12:00:00",
-      "exit": "12:00:05",
-      "duration_s": 5.83,
-      "seated_s": 2.5,
+      "exit": "12:00:14",
+      "duration_s": 14.92,
+      "seated_s": 12.38,
       "table": "t3"
     },
     {
@@ -1127,7 +1100,7 @@
       "customer": "C-002",
       "enter": "12:00:00",
       "exit": "12:00:10",
-      "duration_s": 10.12,
+      "duration_s": 10.0,
       "seated_s": 6.5,
       "table": "t4"
     },
@@ -1135,10 +1108,10 @@
       "id": "V-003",
       "customer": "C-003",
       "enter": "12:00:00",
-      "exit": "12:00:05",
-      "duration_s": 5.42,
-      "seated_s": 0.0,
-      "table": null
+      "exit": "12:00:08",
+      "duration_s": 8.71,
+      "seated_s": 2.12,
+      "table": "t2"
     },
     {
       "id": "V-004",
@@ -1164,8 +1137,8 @@
       "enter": "12:00:01",
       "exit": "12:00:06",
       "duration_s": 4.79,
-      "seated_s": 3.0,
-      "table": "t2"
+      "seated_s": 0.0,
+      "table": null
     },
     {
       "id": "V-007",
@@ -1189,32 +1162,14 @@
       "id": "V-009",
       "customer": "C-009",
       "enter": "12:00:03",
-      "exit": "12:00:14",
-      "duration_s": 11.58,
-      "seated_s": 9.88,
-      "table": "t3"
-    },
-    {
-      "id": "V-010",
-      "customer": "C-010",
-      "enter": "12:00:03",
-      "exit": "12:00:06",
-      "duration_s": 2.92,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "V-011",
-      "customer": "C-011",
-      "enter": "12:00:03",
       "exit": "12:00:06",
       "duration_s": 2.38,
       "seated_s": 2.38,
       "table": "t1"
     },
     {
-      "id": "V-012",
-      "customer": "C-012",
+      "id": "V-010",
+      "customer": "C-010",
       "enter": "12:00:05",
       "exit": "12:00:06",
       "duration_s": 1.29,
@@ -1222,8 +1177,8 @@
       "table": null
     },
     {
-      "id": "V-013",
-      "customer": "C-013",
+      "id": "V-011",
+      "customer": "C-011",
       "enter": "12:00:06",
       "exit": "12:00:08",
       "duration_s": 2.58,
@@ -1231,8 +1186,8 @@
       "table": null
     },
     {
-      "id": "V-014",
-      "customer": "C-001",
+      "id": "V-012",
+      "customer": "C-012",
       "enter": "12:00:06",
       "exit": "12:00:08",
       "duration_s": 1.29,
@@ -1240,17 +1195,17 @@
       "table": null
     },
     {
-      "id": "V-015",
-      "customer": "C-014",
+      "id": "V-013",
+      "customer": "C-013",
       "enter": "12:00:08",
-      "exit": "12:00:11",
-      "duration_s": 3.0,
-      "seated_s": 3.0,
+      "exit": "12:00:12",
+      "duration_s": 4.29,
+      "seated_s": 2.71,
       "table": "bar"
     },
     {
-      "id": "V-016",
-      "customer": "C-001",
+      "id": "V-014",
+      "customer": "C-014",
       "enter": "12:00:08",
       "exit": "12:00:14",
       "duration_s": 6.42,
@@ -1258,8 +1213,8 @@
       "table": null
     },
     {
-      "id": "V-017",
-      "customer": "C-012",
+      "id": "V-015",
+      "customer": "C-010",
       "enter": "12:00:08",
       "exit": "12:00:14",
       "duration_s": 6.08,
@@ -1267,7 +1222,7 @@
       "table": "t4"
     },
     {
-      "id": "V-018",
+      "id": "V-016",
       "customer": "C-015",
       "enter": "12:00:08",
       "exit": "12:00:14",
@@ -1276,52 +1231,34 @@
       "table": null
     },
     {
-      "id": "V-019",
+      "id": "V-017",
       "customer": "C-016",
       "enter": "12:00:08",
       "exit": "12:00:14",
-      "duration_s": 6.08,
+      "duration_s": 6.0,
       "seated_s": 2.5,
       "table": "t4"
     },
     {
-      "id": "V-020",
-      "customer": "C-013",
+      "id": "V-018",
+      "customer": "C-011",
       "enter": "12:00:09",
       "exit": "12:00:14",
-      "duration_s": 5.29,
+      "duration_s": 5.21,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "V-021",
+      "id": "V-019",
       "customer": "C-003",
       "enter": "12:00:10",
-      "exit": "12:00:13",
-      "duration_s": 3.29,
-      "seated_s": 3.29,
+      "exit": "12:00:14",
+      "duration_s": 4.79,
+      "seated_s": 4.79,
       "table": "t4"
     },
     {
-      "id": "V-022",
-      "customer": "C-010",
-      "enter": "12:00:10",
-      "exit": "12:00:11",
-      "duration_s": 1.12,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "V-023",
-      "customer": "C-017",
-      "enter": "12:00:10",
-      "exit": "12:00:11",
-      "duration_s": 1.29,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "V-024",
+      "id": "V-020",
       "customer": "C-006",
       "enter": "12:00:10",
       "exit": "12:00:12",
@@ -1330,17 +1267,8 @@
       "table": null
     },
     {
-      "id": "V-025",
-      "customer": "C-018",
-      "enter": "12:00:11",
-      "exit": "12:00:12",
-      "duration_s": 1.58,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "V-026",
-      "customer": "C-010",
+      "id": "V-021",
+      "customer": "C-017",
       "enter": "12:00:11",
       "exit": "12:00:13",
       "duration_s": 1.38,
@@ -1348,7 +1276,7 @@
       "table": null
     },
     {
-      "id": "V-027",
+      "id": "V-022",
       "customer": "C-018",
       "enter": "12:00:12",
       "exit": "12:00:14",
@@ -1357,13 +1285,13 @@
       "table": null
     },
     {
-      "id": "V-028",
-      "customer": "C-010",
-      "enter": "12:00:13",
-      "exit": "12:00:14",
-      "duration_s": 1.58,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-045",
+      "customer": "C-059",
+      "enter": "12:01:24",
+      "exit": "12:45:53",
+      "duration_s": 2669.0,
+      "seated_s": 2447.52,
+      "table": "t1"
     },
     {
       "id": "S-002",
@@ -1375,8 +1303,8 @@
       "table": null
     },
     {
-      "id": "S-111",
-      "customer": "C-109",
+      "id": "S-109",
+      "customer": "C-114",
       "enter": "12:06:04",
       "exit": "12:40:54",
       "duration_s": 2090.0,
@@ -1384,44 +1312,17 @@
       "table": "t3"
     },
     {
-      "id": "S-057",
-      "customer": "C-058",
-      "enter": "12:10:17",
-      "exit": "12:14:28",
-      "duration_s": 251.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-093",
+      "customer": "C-100",
+      "enter": "12:15:35",
+      "exit": "12:50:25",
+      "duration_s": 2090.0,
+      "seated_s": 1612.33,
+      "table": "t3"
     },
     {
-      "id": "S-094",
-      "customer": "C-097",
-      "enter": "12:14:50",
-      "exit": "12:17:15",
-      "duration_s": 145.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-096",
-      "customer": "C-057",
-      "enter": "12:16:14",
-      "exit": "12:24:37",
-      "duration_s": 503.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-041",
-      "customer": "C-053",
-      "enter": "12:20:04",
-      "exit": "12:25:01",
-      "duration_s": 297.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-086",
-      "customer": "C-054",
+      "id": "S-084",
+      "customer": "C-050",
       "enter": "12:26:47",
       "exit": "12:31:22",
       "duration_s": 275.0,
@@ -1429,22 +1330,13 @@
       "table": null
     },
     {
-      "id": "S-071",
-      "customer": "C-063",
-      "enter": "12:29:49",
-      "exit": "13:25:28",
-      "duration_s": 3339.0,
-      "seated_s": 3029.31,
-      "table": "bar"
-    },
-    {
-      "id": "S-092",
-      "customer": "C-096",
-      "enter": "12:35:49",
-      "exit": "13:25:20",
-      "duration_s": 2971.0,
-      "seated_s": 2522.68,
-      "table": "bar"
+      "id": "S-066",
+      "customer": "C-077",
+      "enter": "12:30:58",
+      "exit": "12:40:26",
+      "duration_s": 568.0,
+      "seated_s": 0.0,
+      "table": null
     },
     {
       "id": "S-016",
@@ -1456,11 +1348,29 @@
       "table": null
     },
     {
+      "id": "S-039",
+      "customer": "C-053",
+      "enter": "12:39:32",
+      "exit": "12:43:19",
+      "duration_s": 227.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
       "id": "S-020",
       "customer": "C-026",
       "enter": "12:40:16",
       "exit": "12:46:32",
       "duration_s": 376.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-097",
+      "customer": "C-104",
+      "enter": "12:42:03",
+      "exit": "12:45:21",
+      "duration_s": 198.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -1483,8 +1393,17 @@
       "table": "t1"
     },
     {
-      "id": "S-108",
-      "customer": "C-097",
+      "id": "S-069",
+      "customer": "C-068",
+      "enter": "12:49:07",
+      "exit": "12:54:46",
+      "duration_s": 339.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-106",
+      "customer": "C-094",
       "enter": "12:49:24",
       "exit": "12:52:19",
       "duration_s": 175.0,
@@ -1492,22 +1411,13 @@
       "table": null
     },
     {
-      "id": "S-104",
-      "customer": "C-029",
+      "id": "S-102",
+      "customer": "C-025",
       "enter": "12:57:30",
       "exit": "13:19:53",
       "duration_s": 1343.0,
       "seated_s": 977.88,
       "table": "bar"
-    },
-    {
-      "id": "S-035",
-      "customer": "C-044",
-      "enter": "12:58:56",
-      "exit": "13:04:34",
-      "duration_s": 338.0,
-      "seated_s": 0.0,
-      "table": null
     },
     {
       "id": "S-023",
@@ -1528,8 +1438,17 @@
       "table": null
     },
     {
-      "id": "S-079",
-      "customer": "C-085",
+      "id": "S-051",
+      "customer": "C-062",
+      "enter": "13:11:17",
+      "exit": "13:48:26",
+      "duration_s": 2229.0,
+      "seated_s": 2021.54,
+      "table": "t3"
+    },
+    {
+      "id": "S-077",
+      "customer": "C-086",
       "enter": "13:12:49",
       "exit": "13:23:31",
       "duration_s": 642.0,
@@ -1537,8 +1456,8 @@
       "table": null
     },
     {
-      "id": "S-115",
-      "customer": "C-113",
+      "id": "S-113",
+      "customer": "C-118",
       "enter": "13:14:41",
       "exit": "13:17:33",
       "duration_s": 172.0,
@@ -1546,17 +1465,8 @@
       "table": null
     },
     {
-      "id": "S-040",
-      "customer": "C-052",
-      "enter": "13:15:44",
-      "exit": "13:19:09",
-      "duration_s": 205.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-085",
-      "customer": "C-087",
+      "id": "S-083",
+      "customer": "C-085",
       "enter": "13:20:15",
       "exit": "13:27:35",
       "duration_s": 440.0,
@@ -1564,8 +1474,17 @@
       "table": null
     },
     {
-      "id": "S-087",
-      "customer": "C-091",
+      "id": "S-072",
+      "customer": "C-048",
+      "enter": "13:23:08",
+      "exit": "13:29:20",
+      "duration_s": 372.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-085",
+      "customer": "C-092",
       "enter": "13:23:08",
       "exit": "13:29:07",
       "duration_s": 359.0,
@@ -1573,8 +1492,8 @@
       "table": null
     },
     {
-      "id": "S-083",
-      "customer": "C-089",
+      "id": "S-081",
+      "customer": "C-090",
       "enter": "13:25:07",
       "exit": "13:48:30",
       "duration_s": 1403.0,
@@ -1591,6 +1510,24 @@
       "table": null
     },
     {
+      "id": "S-035",
+      "customer": "C-049",
+      "enter": "13:34:09",
+      "exit": "13:36:47",
+      "duration_s": 158.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-037",
+      "customer": "C-051",
+      "enter": "13:35:30",
+      "exit": "13:38:03",
+      "duration_s": 153.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
       "id": "S-005",
       "customer": "C-022",
       "enter": "13:36:19",
@@ -1598,42 +1535,6 @@
       "duration_s": 378.0,
       "seated_s": 0.0,
       "table": null
-    },
-    {
-      "id": "S-070",
-      "customer": "C-077",
-      "enter": "13:43:06",
-      "exit": "13:49:38",
-      "duration_s": 392.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-091",
-      "customer": "C-095",
-      "enter": "13:43:06",
-      "exit": "13:52:03",
-      "duration_s": 537.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-068",
-      "customer": "C-026",
-      "enter": "13:43:18",
-      "exit": "13:50:17",
-      "duration_s": 419.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-048",
-      "customer": "C-059",
-      "enter": "13:44:20",
-      "exit": "14:16:46",
-      "duration_s": 1946.0,
-      "seated_s": 1648.04,
-      "table": "bar"
     },
     {
       "id": "S-007",
@@ -1654,35 +1555,26 @@
       "table": null
     },
     {
-      "id": "S-066",
+      "id": "S-063",
       "customer": "C-074",
-      "enter": "14:04:47",
-      "exit": "14:09:04",
-      "duration_s": 257.0,
+      "enter": "14:40:34",
+      "exit": "14:45:51",
+      "duration_s": 317.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-039",
-      "customer": "C-051",
-      "enter": "14:32:38",
-      "exit": "14:39:46",
-      "duration_s": 428.0,
+      "id": "S-052",
+      "customer": "C-064",
+      "enter": "14:42:31",
+      "exit": "14:46:53",
+      "duration_s": 262.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-065",
-      "customer": "C-073",
-      "enter": "14:43:15",
-      "exit": "14:51:18",
-      "duration_s": 483.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-112",
-      "customer": "C-110",
+      "id": "S-110",
+      "customer": "C-115",
       "enter": "14:43:15",
       "exit": "14:55:45",
       "duration_s": 750.0,
@@ -1691,10 +1583,10 @@
     },
     {
       "id": "S-060",
-      "customer": "C-068",
-      "enter": "14:45:50",
-      "exit": "14:50:30",
-      "duration_s": 280.0,
+      "customer": "C-071",
+      "enter": "14:46:44",
+      "exit": "14:49:36",
+      "duration_s": 172.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -1708,35 +1600,53 @@
       "table": "bar"
     },
     {
-      "id": "S-100",
-      "customer": "C-025",
-      "enter": "15:11:25",
-      "exit": "15:18:18",
-      "duration_s": 413.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-062",
+      "customer": "C-073",
+      "enter": "15:14:05",
+      "exit": "15:34:27",
+      "duration_s": 1222.0,
+      "seated_s": 1084.11,
+      "table": "t1"
     },
     {
-      "id": "S-067",
-      "customer": "C-075",
-      "enter": "15:13:14",
-      "exit": "15:24:48",
-      "duration_s": 694.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-097",
-      "customer": "C-099",
-      "enter": "15:23:43",
-      "exit": "15:29:02",
+      "id": "S-096",
+      "customer": "C-103",
+      "enter": "15:18:06",
+      "exit": "15:23:25",
       "duration_s": 319.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-107",
-      "customer": "C-106",
+      "id": "S-095",
+      "customer": "C-102",
+      "enter": "15:32:04",
+      "exit": "16:38:43",
+      "duration_s": 3999.0,
+      "seated_s": 3063.88,
+      "table": "bar"
+    },
+    {
+      "id": "S-044",
+      "customer": "C-058",
+      "enter": "15:32:25",
+      "exit": "15:55:23",
+      "duration_s": 1378.0,
+      "seated_s": 997.53,
+      "table": "t4"
+    },
+    {
+      "id": "S-064",
+      "customer": "C-075",
+      "enter": "15:32:57",
+      "exit": "15:39:05",
+      "duration_s": 368.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-105",
+      "customer": "C-111",
       "enter": "15:38:58",
       "exit": "15:46:10",
       "duration_s": 432.0,
@@ -1744,26 +1654,8 @@
       "table": null
     },
     {
-      "id": "S-055",
-      "customer": "C-065",
-      "enter": "15:40:08",
-      "exit": "15:44:48",
-      "duration_s": 280.0,
-      "seated_s": 0.0,
-      "table": null
-    },
-    {
-      "id": "S-089",
-      "customer": "C-093",
-      "enter": "16:01:08",
-      "exit": "16:34:04",
-      "duration_s": 1976.0,
-      "seated_s": 1577.45,
-      "table": "t1"
-    },
-    {
-      "id": "S-105",
-      "customer": "C-104",
+      "id": "S-103",
+      "customer": "C-109",
       "enter": "16:03:16",
       "exit": "16:15:34",
       "duration_s": 738.0,
@@ -1771,11 +1663,20 @@
       "table": "t2"
     },
     {
-      "id": "S-062",
-      "customer": "C-070",
-      "enter": "16:08:58",
-      "exit": "16:14:25",
-      "duration_s": 327.0,
+      "id": "S-041",
+      "customer": "C-055",
+      "enter": "16:08:26",
+      "exit": "16:41:26",
+      "duration_s": 1980.0,
+      "seated_s": 1454.56,
+      "table": "t1"
+    },
+    {
+      "id": "S-048",
+      "customer": "C-061",
+      "enter": "16:11:27",
+      "exit": "16:14:49",
+      "duration_s": 202.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -1789,11 +1690,29 @@
       "table": "t4"
     },
     {
-      "id": "S-113",
-      "customer": "C-111",
+      "id": "S-111",
+      "customer": "C-116",
       "enter": "16:18:17",
       "exit": "16:21:52",
       "duration_s": 215.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-100",
+      "customer": "C-107",
+      "enter": "16:21:28",
+      "exit": "16:44:15",
+      "duration_s": 1367.0,
+      "seated_s": 1208.98,
+      "table": "bar"
+    },
+    {
+      "id": "S-090",
+      "customer": "C-097",
+      "enter": "16:29:05",
+      "exit": "16:35:25",
+      "duration_s": 380.0,
       "seated_s": 0.0,
       "table": null
     },
@@ -1807,22 +1726,22 @@
       "table": null
     },
     {
-      "id": "S-063",
-      "customer": "C-071",
-      "enter": "16:37:51",
-      "exit": "16:46:34",
-      "duration_s": 523.0,
+      "id": "S-040",
+      "customer": "C-054",
+      "enter": "16:32:15",
+      "exit": "16:35:39",
+      "duration_s": 204.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-036",
-      "customer": "C-049",
-      "enter": "16:38:00",
-      "exit": "16:41:49",
-      "duration_s": 229.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-088",
+      "customer": "C-095",
+      "enter": "16:37:31",
+      "exit": "16:46:09",
+      "duration_s": 518.0,
+      "seated_s": 461.59,
+      "table": "bar"
     },
     {
       "id": "S-025",
@@ -1834,6 +1753,15 @@
       "table": "bar"
     },
     {
+      "id": "S-061",
+      "customer": "C-072",
+      "enter": "16:51:01",
+      "exit": "17:01:11",
+      "duration_s": 610.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
       "id": "S-010",
       "customer": "C-023",
       "enter": "16:52:20",
@@ -1841,15 +1769,6 @@
       "duration_s": 1586.0,
       "seated_s": 1163.73,
       "table": "bar"
-    },
-    {
-      "id": "S-090",
-      "customer": "C-094",
-      "enter": "16:54:29",
-      "exit": "16:58:43",
-      "duration_s": 254.0,
-      "seated_s": 0.0,
-      "table": null
     },
     {
       "id": "S-014",
@@ -1861,17 +1780,26 @@
       "table": "bar"
     },
     {
-      "id": "S-038",
-      "customer": "C-031",
-      "enter": "16:56:35",
-      "exit": "17:14:05",
-      "duration_s": 1050.0,
-      "seated_s": 943.74,
+      "id": "S-042",
+      "customer": "C-056",
+      "enter": "16:57:49",
+      "exit": "18:01:36",
+      "duration_s": 3827.0,
+      "seated_s": 3431.16,
       "table": "t1"
     },
     {
-      "id": "S-077",
-      "customer": "C-083",
+      "id": "S-114",
+      "customer": "C-119",
+      "enter": "16:58:23",
+      "exit": "17:26:27",
+      "duration_s": 1684.0,
+      "seated_s": 1540.17,
+      "table": "t1"
+    },
+    {
+      "id": "S-075",
+      "customer": "C-084",
       "enter": "17:18:16",
       "exit": "17:24:15",
       "duration_s": 359.0,
@@ -1879,26 +1807,26 @@
       "table": null
     },
     {
-      "id": "S-095",
-      "customer": "C-098",
-      "enter": "17:30:33",
-      "exit": "18:16:48",
-      "duration_s": 2775.0,
-      "seated_s": 2274.56,
+      "id": "S-059",
+      "customer": "C-070",
+      "enter": "17:24:48",
+      "exit": "18:28:07",
+      "duration_s": 3799.0,
+      "seated_s": 3369.93,
       "table": "t1"
     },
     {
       "id": "S-054",
-      "customer": "C-064",
-      "enter": "17:32:19",
-      "exit": "17:42:05",
-      "duration_s": 586.0,
+      "customer": "C-065",
+      "enter": "17:42:18",
+      "exit": "17:48:36",
+      "duration_s": 378.0,
       "seated_s": 0.0,
       "table": null
     },
     {
-      "id": "S-084",
-      "customer": "C-090",
+      "id": "S-082",
+      "customer": "C-091",
       "enter": "17:48:28",
       "exit": "17:54:05",
       "duration_s": 337.0,
@@ -1915,35 +1843,35 @@
       "table": null
     },
     {
-      "id": "S-073",
-      "customer": "C-079",
-      "enter": "18:04:37",
-      "exit": "18:52:38",
-      "duration_s": 2881.0,
-      "seated_s": 2421.98,
-      "table": "t2"
-    },
-    {
       "id": "S-050",
-      "customer": "C-031",
-      "enter": "18:17:39",
-      "exit": "18:53:50",
-      "duration_s": 2171.0,
-      "seated_s": 1633.22,
-      "table": "t1"
-    },
-    {
-      "id": "S-101",
-      "customer": "C-059",
-      "enter": "18:21:12",
-      "exit": "18:50:21",
-      "duration_s": 1749.0,
-      "seated_s": 1318.49,
+      "customer": "C-063",
+      "enter": "18:10:16",
+      "exit": "18:33:31",
+      "duration_s": 1395.0,
+      "seated_s": 1216.3,
       "table": "t2"
     },
     {
-      "id": "S-080",
-      "customer": "C-086",
+      "id": "S-094",
+      "customer": "C-101",
+      "enter": "18:14:31",
+      "exit": "18:41:24",
+      "duration_s": 1613.0,
+      "seated_s": 1225.26,
+      "table": "t4"
+    },
+    {
+      "id": "S-115",
+      "customer": "C-120",
+      "enter": "18:23:32",
+      "exit": "18:28:34",
+      "duration_s": 302.0,
+      "seated_s": 0.0,
+      "table": null
+    },
+    {
+      "id": "S-078",
+      "customer": "C-087",
       "enter": "18:35:13",
       "exit": "18:39:45",
       "duration_s": 272.0,
@@ -1951,13 +1879,22 @@
       "table": null
     },
     {
-      "id": "S-051",
-      "customer": "C-061",
-      "enter": "18:40:19",
-      "exit": "18:43:46",
-      "duration_s": 207.0,
-      "seated_s": 0.0,
-      "table": null
+      "id": "S-046",
+      "customer": "C-060",
+      "enter": "19:06:05",
+      "exit": "19:33:22",
+      "duration_s": 1637.0,
+      "seated_s": 1477.04,
+      "table": "t3"
+    },
+    {
+      "id": "S-098",
+      "customer": "C-105",
+      "enter": "19:09:26",
+      "exit": "19:27:06",
+      "duration_s": 1060.0,
+      "seated_s": 950.52,
+      "table": "bar"
     },
     {
       "id": "S-027",
@@ -1985,6 +1922,15 @@
       "duration_s": 601.0,
       "seated_s": 0.0,
       "table": null
+    },
+    {
+      "id": "S-099",
+      "customer": "C-106",
+      "enter": "19:46:00",
+      "exit": "20:00:00",
+      "duration_s": 840.0,
+      "seated_s": 657.19,
+      "table": "t3"
     }
   ]
 }

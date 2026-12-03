@@ -426,6 +426,38 @@ def test_rfdetr_detector_rejects_invalid_args() -> None:
         RfDetrDetector(model="giant")
     with pytest.raises(ValueError, match="Confidence threshold"):
         RfDetrDetector(conf=1.5)
+    with pytest.raises(ValueError, match="NMS IoU threshold"):
+        RfDetrDetector(nms_iou=0.0)
+
+
+def test_rfdetr_detector_applies_nms(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    class _DupModel:
+        def predict(self, rgb: np.ndarray, threshold: float, include_source_image: bool):
+            det = sv.Detections(
+                xyxy=np.array(
+                    [
+                        [10.0, 10.0, 50.0, 90.0],
+                        [12.0, 12.0, 52.0, 92.0],
+                        [100.0, 10.0, 140.0, 90.0],
+                    ],
+                    dtype=np.float32,
+                ),
+                confidence=np.array([0.9, 0.7, 0.85], dtype=np.float32),
+                class_id=np.array([1, 1, 1], dtype=int),
+            )
+            det.data["class_name"] = np.array(["person", "person", "person"], dtype=object)
+            return det
+
+    monkeypatch.setattr(
+        RfDetrDetector,
+        "_resolve_model_class",
+        staticmethod(lambda name: _DupModel),
+    )
+    detector = RfDetrDetector(model="base", conf=0.4, nms_iou=0.5, weights_dir=tmp_path)
+    result = detector(np.zeros((120, 160, 3), dtype=np.uint8))
+    assert len(result) == 2
+    assert np.allclose(result.xyxy[0], [10.0, 10.0, 50.0, 90.0])
+    assert np.allclose(result.xyxy[1], [100.0, 10.0, 140.0, 90.0])
 
 
 def test_annotator_counters_respect_hysteresis_and_seated_threshold(tmp_path: Path) -> None:
