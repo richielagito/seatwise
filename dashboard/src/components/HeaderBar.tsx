@@ -76,10 +76,14 @@ export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
 
           {meta.sample_day && (
             <Badge
-              variant="secondary"
-              className="h-auto min-h-6 rounded-full border border-border px-2.5 py-0.5 text-xs font-normal whitespace-normal text-foreground sm:whitespace-nowrap"
+              variant="outline"
+              className="h-auto min-h-6 gap-1.5 rounded-full border-border px-2.5 py-0.5 text-xs font-normal whitespace-normal text-muted-foreground sm:whitespace-nowrap"
             >
-              Sample day — charts simulated from the demo clip
+              <span
+                className="size-1.5 shrink-0 rounded-full bg-chart-1"
+                aria-hidden="true"
+              />
+              Sample day · charts simulated from the demo clip
             </Badge>
           )}
         </>

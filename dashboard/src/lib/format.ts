@@ -19,7 +19,7 @@ export function formatSeatedThreshold(seconds: number): string {
 export function heatColor(fraction: number): string {
   if (fraction <= 0) return "var(--heat-0)"
   const pct = Math.round(20 + Math.min(1, fraction) * 80)
-  return `color-mix(in oklch, var(--chart-1) ${pct}%, var(--heat-0))`
+  return `color-mix(in oklab, var(--chart-1) ${pct}%, var(--heat-0))`
 }
 
 export function resolvePublicAsset(assetPath: string): string {

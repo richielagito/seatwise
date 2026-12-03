@@ -184,7 +184,7 @@ const D = {"schema_version":1,"meta":{"venue":"Sample cafe","camera":"cam-01","d
 const $ = (id) => document.getElementById(id);
 const fmtDur = (s) => s >= 3600 ? `${Math.floor(s/3600)}h ${Math.round(s%3600/60)}m` : `${Math.round(s/60)}m`;
 const css = (v) => `var(--${v})`;
-const heat = (f) => f <= 0 ? css("heat-0") : `color-mix(in oklch, var(--chart-1) ${Math.round(20 + f*80)}%, var(--heat-0))`;
+const heat = (f) => f <= 0 ? css("heat-0") : `color-mix(in oklab, var(--chart-1) ${Math.round(20 + f*80)}%, var(--heat-0))`;
 document.querySelectorAll(".heat-legend .h25,.h50,.h75,.h100").forEach((el,i)=>el.style.background=heat((i+1)/4));
 
 $("dayBadge").textContent = `${D.meta.camera} · ${D.meta.date} · ${D.meta.open}–${D.meta.close}`;

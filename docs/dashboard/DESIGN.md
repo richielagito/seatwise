@@ -90,7 +90,7 @@ All other shadcn neutral tokens stay default. Primary stays monochrome (no amber
 amber is for data only.
 
 Heat ramp (used by the heatmap and its legend), f = 0..1:
-`f == 0 ? var(--heat-0) : color-mix(in oklch, var(--chart-1) calc(20% + f*80%), var(--heat-0))`.
+`f == 0 ? var(--heat-0) : color-mix(in oklab, var(--chart-1) calc(20% + f*80%), var(--heat-0))` (oklab, not oklch: oklch swings the hue toward pink when mixing with a grey).`.
 Legend: "Empty" + 5 swatches (0, .25, .5, .75, 1) + "Full".
 
 Type: **Geist** (UI) and **Geist Mono** (track IDs, timestamps, camera badge, OSD), via

@@ -79,7 +79,7 @@ export function KpiGrid({ day }: KpiGridProps) {
                   <TooltipTrigger asChild>
                     <span
                       tabIndex={0}
-                      className="inline-flex cursor-help items-center rounded border border-border px-1 text-[10px] font-medium leading-[14px] text-muted-foreground"
+                      className="inline-flex cursor-help items-center rounded border border-border px-1.5 text-[11px] font-medium leading-4 text-muted-foreground"
                       aria-label="Approximate estimate"
                     >
                       ≈
