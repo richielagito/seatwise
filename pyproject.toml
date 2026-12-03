@@ -12,8 +12,10 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "opencv-python-headless",
+    "pillow",
     "pyyaml",
     "rfdetr",
+    "scipy",
     "supervision",
 ]
 
