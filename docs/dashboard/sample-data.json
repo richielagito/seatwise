@@ -1,0 +1,2908 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "venue": "Sample cafe",
+    "camera": "cam-01",
+    "date": "2026-11-28",
+    "open": "08:00",
+    "close": "20:00",
+    "timezone": "Asia/Jakarta",
+    "source": {
+      "title": "Stock cafe footage (placeholder)",
+      "url": "https://example.com/footage",
+      "license": "CC BY 4.0"
+    },
+    "pipeline": {
+      "version": "0.1.0",
+      "detector": "RF-DETR base",
+      "tracker": "ByteTrack",
+      "reid": "OSNet x0.25",
+      "fps_sampled": 5
+    },
+    "seated_threshold_s": 120,
+    "video": {
+      "src": "annotated.mp4",
+      "poster": "poster.jpg",
+      "clock_start": "12:30:00",
+      "speed": 1
+    }
+  },
+  "summary": {
+    "entries": 214,
+    "exits": 214,
+    "unique_customers": 168,
+    "avg_visit_s": 1669,
+    "median_visit_s": 1037,
+    "avg_seated_s": 2022,
+    "seated_share": 0.59,
+    "peak_hour": "13:00",
+    "peak_occupancy": 13,
+    "peak_occupancy_at": "13:30",
+    "table_utilization": 0.59
+  },
+  "hourly": [
+    {
+      "hour": "08:00",
+      "entries": 9,
+      "exits": 6,
+      "avg_occupancy": 3.3,
+      "max_occupancy": 4
+    },
+    {
+      "hour": "09:00",
+      "entries": 14,
+      "exits": 12,
+      "avg_occupancy": 4,
+      "max_occupancy": 6
+    },
+    {
+      "hour": "10:00",
+      "entries": 18,
+      "exits": 13,
+      "avg_occupancy": 8.5,
+      "max_occupancy": 10
+    },
+    {
+      "hour": "11:00",
+      "entries": 16,
+      "exits": 17,
+      "avg_occupancy": 9.8,
+      "max_occupancy": 12
+    },
+    {
+      "hour": "12:00",
+      "entries": 22,
+      "exits": 20,
+      "avg_occupancy": 10,
+      "max_occupancy": 12
+    },
+    {
+      "hour": "13:00",
+      "entries": 31,
+      "exits": 29,
+      "avg_occupancy": 11.3,
+      "max_occupancy": 13
+    },
+    {
+      "hour": "14:00",
+      "entries": 27,
+      "exits": 33,
+      "avg_occupancy": 9.8,
+      "max_occupancy": 12
+    },
+    {
+      "hour": "15:00",
+      "entries": 15,
+      "exits": 17,
+      "avg_occupancy": 9,
+      "max_occupancy": 11
+    },
+    {
+      "hour": "16:00",
+      "entries": 12,
+      "exits": 11,
+      "avg_occupancy": 5,
+      "max_occupancy": 8
+    },
+    {
+      "hour": "17:00",
+      "entries": 14,
+      "exits": 14,
+      "avg_occupancy": 8.8,
+      "max_occupancy": 10
+    },
+    {
+      "hour": "18:00",
+      "entries": 19,
+      "exits": 12,
+      "avg_occupancy": 8,
+      "max_occupancy": 11
+    },
+    {
+      "hour": "19:00",
+      "entries": 17,
+      "exits": 21,
+      "avg_occupancy": 11.5,
+      "max_occupancy": 12
+    }
+  ],
+  "occupancy": {
+    "bin_minutes": 15,
+    "series": [
+      {
+        "t": "08:00",
+        "people": 1,
+        "seated": 1
+      },
+      {
+        "t": "08:15",
+        "people": 4,
+        "seated": 1
+      },
+      {
+        "t": "08:30",
+        "people": 4,
+        "seated": 4
+      },
+      {
+        "t": "08:45",
+        "people": 4,
+        "seated": 2
+      },
+      {
+        "t": "09:00",
+        "people": 3,
+        "seated": 2
+      },
+      {
+        "t": "09:15",
+        "people": 6,
+        "seated": 3
+      },
+      {
+        "t": "09:30",
+        "people": 4,
+        "seated": 1
+      },
+      {
+        "t": "09:45",
+        "people": 3,
+        "seated": 1
+      },
+      {
+        "t": "10:00",
+        "people": 6,
+        "seated": 3
+      },
+      {
+        "t": "10:15",
+        "people": 10,
+        "seated": 7
+      },
+      {
+        "t": "10:30",
+        "people": 9,
+        "seated": 6
+      },
+      {
+        "t": "10:45",
+        "people": 9,
+        "seated": 6
+      },
+      {
+        "t": "11:00",
+        "people": 12,
+        "seated": 8
+      },
+      {
+        "t": "11:15",
+        "people": 8,
+        "seated": 7
+      },
+      {
+        "t": "11:30",
+        "people": 10,
+        "seated": 9
+      },
+      {
+        "t": "11:45",
+        "people": 9,
+        "seated": 6
+      },
+      {
+        "t": "12:00",
+        "people": 9,
+        "seated": 8
+      },
+      {
+        "t": "12:15",
+        "people": 7,
+        "seated": 6
+      },
+      {
+        "t": "12:30",
+        "people": 12,
+        "seated": 7
+      },
+      {
+        "t": "12:45",
+        "people": 12,
+        "seated": 7
+      },
+      {
+        "t": "13:00",
+        "people": 8,
+        "seated": 6
+      },
+      {
+        "t": "13:15",
+        "people": 11,
+        "seated": 8
+      },
+      {
+        "t": "13:30",
+        "people": 13,
+        "seated": 10
+      },
+      {
+        "t": "13:45",
+        "people": 13,
+        "seated": 9
+      },
+      {
+        "t": "14:00",
+        "people": 11,
+        "seated": 7
+      },
+      {
+        "t": "14:15",
+        "people": 8,
+        "seated": 7
+      },
+      {
+        "t": "14:30",
+        "people": 12,
+        "seated": 7
+      },
+      {
+        "t": "14:45",
+        "people": 8,
+        "seated": 6
+      },
+      {
+        "t": "15:00",
+        "people": 9,
+        "seated": 7
+      },
+      {
+        "t": "15:15",
+        "people": 11,
+        "seated": 9
+      },
+      {
+        "t": "15:30",
+        "people": 10,
+        "seated": 10
+      },
+      {
+        "t": "15:45",
+        "people": 6,
+        "seated": 6
+      },
+      {
+        "t": "16:00",
+        "people": 2,
+        "seated": 1
+      },
+      {
+        "t": "16:15",
+        "people": 4,
+        "seated": 3
+      },
+      {
+        "t": "16:30",
+        "people": 8,
+        "seated": 6
+      },
+      {
+        "t": "16:45",
+        "people": 6,
+        "seated": 4
+      },
+      {
+        "t": "17:00",
+        "people": 10,
+        "seated": 6
+      },
+      {
+        "t": "17:15",
+        "people": 8,
+        "seated": 6
+      },
+      {
+        "t": "17:30",
+        "people": 10,
+        "seated": 6
+      },
+      {
+        "t": "17:45",
+        "people": 7,
+        "seated": 4
+      },
+      {
+        "t": "18:00",
+        "people": 5,
+        "seated": 5
+      },
+      {
+        "t": "18:15",
+        "people": 9,
+        "seated": 7
+      },
+      {
+        "t": "18:30",
+        "people": 7,
+        "seated": 5
+      },
+      {
+        "t": "18:45",
+        "people": 11,
+        "seated": 9
+      },
+      {
+        "t": "19:00",
+        "people": 12,
+        "seated": 8
+      },
+      {
+        "t": "19:15",
+        "people": 12,
+        "seated": 10
+      },
+      {
+        "t": "19:30",
+        "people": 11,
+        "seated": 9
+      },
+      {
+        "t": "19:45",
+        "people": 11,
+        "seated": 8
+      }
+    ]
+  },
+  "tables": [
+    {
+      "id": "T1",
+      "label": "Window 1",
+      "seats": 2,
+      "utilization": 0.5,
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.11,
+        0.63,
+        0,
+        0,
+        0,
+        0.88,
+        1,
+        1,
+        0.65,
+        0,
+        0.82,
+        1,
+        0.84,
+        1,
+        1,
+        0.89,
+        1,
+        0.88,
+        0.53,
+        1,
+        1,
+        1,
+        1,
+        0.54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.47,
+        0.25,
+        0.87,
+        1,
+        1,
+        1,
+        0.48,
+        1,
+        0.93,
+        0
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "Window 2",
+      "seats": 2,
+      "utilization": 0.49,
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.61,
+        0,
+        0,
+        0,
+        0,
+        0.72,
+        0.55,
+        0,
+        0,
+        0,
+        0.1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.43,
+        0.72,
+        0.82,
+        1,
+        1,
+        1,
+        0.5,
+        0,
+        0.24,
+        1,
+        1,
+        0.04,
+        0,
+        0.53,
+        0.9,
+        1,
+        0.48,
+        0.29,
+        0.33,
+        0,
+        0.69,
+        0.64,
+        1,
+        1,
+        1,
+        0.83,
+        0.31
+      ]
+    },
+    {
+      "id": "T3",
+      "label": "Window 3",
+      "seats": 2,
+      "utilization": 0.58,
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        0.53,
+        0.67,
+        0,
+        0,
+        0,
+        0,
+        0.41,
+        0.72,
+        0.64,
+        1,
+        0.86,
+        0.46,
+        1,
+        1,
+        1,
+        1,
+        0.16,
+        0.95,
+        0.81,
+        0.85,
+        1,
+        0.85,
+        1,
+        0.34,
+        0.35,
+        1,
+        1,
+        0.78,
+        0.22,
+        1,
+        0.5,
+        0,
+        0,
+        0.75,
+        1,
+        0.91,
+        0,
+        0,
+        0.82,
+        1,
+        1,
+        0.53,
+        0.77,
+        1
+      ]
+    },
+    {
+      "id": "T4",
+      "label": "Centre 1",
+      "seats": 4,
+      "utilization": 0.54,
+      "bins": [
+        0,
+        0,
+        0,
+        0.21,
+        0.48,
+        0,
+        0,
+        0.16,
+        1,
+        1,
+        0.47,
+        0.67,
+        1,
+        1,
+        0.65,
+        0,
+        0,
+        0,
+        0.82,
+        0.69,
+        0.67,
+        0,
+        0.55,
+        1,
+        1,
+        1,
+        0.73,
+        0.17,
+        1,
+        1,
+        0.9,
+        0,
+        0,
+        0,
+        0.98,
+        1,
+        0.61,
+        0.89,
+        0.49,
+        0,
+        0.68,
+        0.7,
+        0.15,
+        0.7,
+        1,
+        1,
+        1,
+        0.77
+      ]
+    },
+    {
+      "id": "T5",
+      "label": "Centre 2",
+      "seats": 4,
+      "utilization": 0.61,
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        0.07,
+        0.88,
+        0,
+        0,
+        0.49,
+        1,
+        1,
+        0.37,
+        1,
+        1,
+        1,
+        0.78,
+        0.62,
+        0,
+        0.59,
+        0.68,
+        0.03,
+        0.73,
+        1,
+        0.66,
+        1,
+        0.97,
+        0,
+        0.99,
+        1,
+        1,
+        1,
+        0.38,
+        0,
+        0,
+        0.28,
+        1,
+        1,
+        0.12,
+        0.32,
+        1,
+        1,
+        1,
+        0.73,
+        1,
+        1,
+        0.65,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "T6",
+      "label": "Sofa",
+      "seats": 4,
+      "utilization": 0.55,
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.4,
+        1,
+        1,
+        1,
+        1,
+        0.91,
+        0.34,
+        1,
+        0.82,
+        0.2,
+        1,
+        1,
+        1,
+        0.94,
+        1,
+        0.27,
+        0,
+        0.95,
+        0.95,
+        0.72,
+        1,
+        1,
+        0.28,
+        0,
+        0,
+        0.32,
+        1,
+        1,
+        1,
+        0.96,
+        0,
+        0,
+        0,
+        0,
+        0.95,
+        0.42,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "T7",
+      "label": "Long table",
+      "seats": 6,
+      "utilization": 0.7,
+      "bins": [
+        0,
+        0.74,
+        1,
+        0.34,
+        0,
+        0.39,
+        0.28,
+        0,
+        0,
+        0.95,
+        0.92,
+        1,
+        1,
+        0.51,
+        0.88,
+        1,
+        1,
+        0.91,
+        0.76,
+        1,
+        1,
+        0.55,
+        0.75,
+        1,
+        1,
+        0.67,
+        0.73,
+        0.34,
+        0.88,
+        1,
+        1,
+        0.67,
+        0.86,
+        1,
+        1,
+        0.42,
+        0,
+        0.41,
+        1,
+        1,
+        1,
+        0.64,
+        0,
+        0.22,
+        1,
+        1,
+        1,
+        0.83
+      ]
+    },
+    {
+      "id": "T8",
+      "label": "Bar seat",
+      "seats": 2,
+      "utilization": 0.69,
+      "bins": [
+        0,
+        0.14,
+        1,
+        1,
+        1,
+        0.2,
+        0.5,
+        1,
+        1,
+        0.52,
+        0.2,
+        0.4,
+        0.56,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.65,
+        0.21,
+        1,
+        1,
+        1,
+        0.27,
+        0.23,
+        1,
+        0.91,
+        1,
+        0.59,
+        0.64,
+        1,
+        1,
+        1,
+        0.66,
+        0.13,
+        1,
+        1,
+        0.91,
+        0,
+        0,
+        0,
+        0,
+        0.81,
+        1,
+        1,
+        0.4,
+        0.95
+      ]
+    },
+    {
+      "id": "T9",
+      "label": "Patio 1",
+      "seats": 4,
+      "utilization": 0.61,
+      "bins": [
+        0.79,
+        0.63,
+        0.74,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.77,
+        1,
+        1,
+        1,
+        0.68,
+        0,
+        0.9,
+        1,
+        0.34,
+        0,
+        0.46,
+        0.46,
+        0.49,
+        0.62,
+        0.95,
+        1,
+        1,
+        0.98,
+        1,
+        1,
+        0.51,
+        1,
+        1,
+        0.8,
+        0,
+        0.02,
+        1,
+        0.12,
+        0.56,
+        1,
+        1,
+        0.44,
+        0,
+        0.95,
+        0,
+        0.66,
+        1,
+        0.83,
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "id": "T10",
+      "label": "Patio 2",
+      "seats": 4,
+      "utilization": 0.67,
+      "bins": [
+        0,
+        0.1,
+        1,
+        0.71,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        1,
+        1,
+        1,
+        1,
+        0.73,
+        0.66,
+        0.63,
+        1,
+        1,
+        1,
+        0.44,
+        1,
+        1,
+        1,
+        1,
+        0.11,
+        1,
+        0.98,
+        0.57,
+        1,
+        1,
+        1,
+        0.76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.65,
+        1,
+        1,
+        0.97,
+        0.84,
+        1,
+        1,
+        1,
+        1,
+        0.97,
+        1
+      ]
+    }
+  ],
+  "dwell_histogram": [
+    {
+      "label": "<5m",
+      "min_s": 0,
+      "max_s": 300,
+      "seated": 0,
+      "not_seated": 44
+    },
+    {
+      "label": "5–15m",
+      "min_s": 300,
+      "max_s": 900,
+      "seated": 27,
+      "not_seated": 32
+    },
+    {
+      "label": "15–30m",
+      "min_s": 900,
+      "max_s": 1800,
+      "seated": 27,
+      "not_seated": 5
+    },
+    {
+      "label": "30–60m",
+      "min_s": 1800,
+      "max_s": 3600,
+      "seated": 45,
+      "not_seated": 1
+    },
+    {
+      "label": "60–90m",
+      "min_s": 3600,
+      "max_s": 5400,
+      "seated": 28,
+      "not_seated": 5
+    },
+    {
+      "label": "90m+",
+      "min_s": 5400,
+      "max_s": null,
+      "seated": 0,
+      "not_seated": 0
+    }
+  ],
+  "visits": [
+    {
+      "id": "v0000",
+      "customer": "c000",
+      "enter": "08:00:00",
+      "exit": "08:18:34",
+      "duration_s": 1115,
+      "seated_s": 929,
+      "table": "T9"
+    },
+    {
+      "id": "v0001",
+      "customer": "c008",
+      "enter": "08:16:24",
+      "exit": "08:50:06",
+      "duration_s": 2022,
+      "seated_s": 1875,
+      "table": "T7"
+    },
+    {
+      "id": "v0002",
+      "customer": "c007",
+      "enter": "08:17:41",
+      "exit": "08:55:37",
+      "duration_s": 2276,
+      "seated_s": 1627,
+      "table": "T10"
+    },
+    {
+      "id": "v0003",
+      "customer": "c001",
+      "enter": "08:19:45",
+      "exit": "09:17:59",
+      "duration_s": 3495,
+      "seated_s": 3002,
+      "table": "T8"
+    },
+    {
+      "id": "v0004",
+      "customer": "c006",
+      "enter": "08:20:07",
+      "exit": "08:41:07",
+      "duration_s": 1261,
+      "seated_s": 1017,
+      "table": "T9"
+    },
+    {
+      "id": "v0005",
+      "customer": "c005",
+      "enter": "08:38:37",
+      "exit": "09:56:23",
+      "duration_s": 4667,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0006",
+      "customer": "c003",
+      "enter": "08:41:52",
+      "exit": "08:47:28",
+      "duration_s": 336,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0007",
+      "customer": "c002",
+      "enter": "08:49:00",
+      "exit": "08:52:44",
+      "duration_s": 225,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0008",
+      "customer": "c004",
+      "enter": "08:55:20",
+      "exit": "09:07:10",
+      "duration_s": 710,
+      "seated_s": 619,
+      "table": "T4"
+    },
+    {
+      "id": "v0009",
+      "customer": "c009",
+      "enter": "09:03:17",
+      "exit": "09:25:00",
+      "duration_s": 1304,
+      "seated_s": 1080,
+      "table": "T3"
+    },
+    {
+      "id": "v0010",
+      "customer": "c010",
+      "enter": "09:09:55",
+      "exit": "09:28:11",
+      "duration_s": 1097,
+      "seated_s": 859,
+      "table": "T5"
+    },
+    {
+      "id": "v0011",
+      "customer": "c015",
+      "enter": "09:13:12",
+      "exit": "09:25:39",
+      "duration_s": 747,
+      "seated_s": 549,
+      "table": "T2"
+    },
+    {
+      "id": "v0012",
+      "customer": "c000",
+      "enter": "09:16:31",
+      "exit": "09:19:30",
+      "duration_s": 179,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0013",
+      "customer": "c011",
+      "enter": "09:19:50",
+      "exit": "10:22:44",
+      "duration_s": 3774,
+      "seated_s": 2715,
+      "table": "T8"
+    },
+    {
+      "id": "v0014",
+      "customer": "c017",
+      "enter": "09:22:26",
+      "exit": "09:34:09",
+      "duration_s": 703,
+      "seated_s": 604,
+      "table": "T7"
+    },
+    {
+      "id": "v0015",
+      "customer": "c014",
+      "enter": "09:24:24",
+      "exit": "09:26:22",
+      "duration_s": 118,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0016",
+      "customer": "c011",
+      "enter": "09:31:53",
+      "exit": "09:47:42",
+      "duration_s": 949,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0017",
+      "customer": "c017",
+      "enter": "09:37:00",
+      "exit": "09:42:56",
+      "duration_s": 357,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0018",
+      "customer": "c018",
+      "enter": "09:41:15",
+      "exit": "09:48:02",
+      "duration_s": 408,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0019",
+      "customer": "c012",
+      "enter": "09:51:46",
+      "exit": "10:37:01",
+      "duration_s": 2716,
+      "seated_s": 2369,
+      "table": "T4"
+    },
+    {
+      "id": "v0020",
+      "customer": "c016",
+      "enter": "09:55:18",
+      "exit": "11:10:14",
+      "duration_s": 4496,
+      "seated_s": 4003,
+      "table": "T9"
+    },
+    {
+      "id": "v0021",
+      "customer": "c018",
+      "enter": "09:55:19",
+      "exit": "10:02:13",
+      "duration_s": 414,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0022",
+      "customer": "c013",
+      "enter": "09:56:22",
+      "exit": "10:49:21",
+      "duration_s": 3180,
+      "seated_s": 2504,
+      "table": "T5"
+    },
+    {
+      "id": "v0023",
+      "customer": "c028",
+      "enter": "10:04:31",
+      "exit": "11:10:50",
+      "duration_s": 3979,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0024",
+      "customer": "c030",
+      "enter": "10:05:05",
+      "exit": "10:10:12",
+      "duration_s": 308,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0025",
+      "customer": "c019",
+      "enter": "10:07:50",
+      "exit": "11:23:05",
+      "duration_s": 4516,
+      "seated_s": 4133,
+      "table": "T10"
+    },
+    {
+      "id": "v0026",
+      "customer": "c026",
+      "enter": "10:11:13",
+      "exit": "10:24:22",
+      "duration_s": 790,
+      "seated_s": 664,
+      "table": "T1"
+    },
+    {
+      "id": "v0027",
+      "customer": "c031",
+      "enter": "10:11:31",
+      "exit": "10:14:13",
+      "duration_s": 163,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0028",
+      "customer": "c023",
+      "enter": "10:11:55",
+      "exit": "10:19:19",
+      "duration_s": 445,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0029",
+      "customer": "c027",
+      "enter": "10:12:09",
+      "exit": "10:30:48",
+      "duration_s": 1120,
+      "seated_s": 904,
+      "table": "T7"
+    },
+    {
+      "id": "v0030",
+      "customer": "c032",
+      "enter": "10:14:35",
+      "exit": "11:43:42",
+      "duration_s": 5348,
+      "seated_s": 4779,
+      "table": "T6"
+    },
+    {
+      "id": "v0031",
+      "customer": "c022",
+      "enter": "10:21:05",
+      "exit": "11:17:02",
+      "duration_s": 3357,
+      "seated_s": 2705,
+      "table": "T7"
+    },
+    {
+      "id": "v0032",
+      "customer": "c025",
+      "enter": "10:29:50",
+      "exit": "11:29:58",
+      "duration_s": 3608,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0033",
+      "customer": "c008",
+      "enter": "10:30:24",
+      "exit": "10:53:16",
+      "duration_s": 1372,
+      "seated_s": 1147,
+      "table": "T2"
+    },
+    {
+      "id": "v0034",
+      "customer": "c010",
+      "enter": "10:33:55",
+      "exit": "10:51:18",
+      "duration_s": 1043,
+      "seated_s": 744,
+      "table": "T3"
+    },
+    {
+      "id": "v0035",
+      "customer": "c024",
+      "enter": "10:37:56",
+      "exit": "11:56:33",
+      "duration_s": 4717,
+      "seated_s": 3462,
+      "table": "T5"
+    },
+    {
+      "id": "v0036",
+      "customer": "c029",
+      "enter": "10:40:51",
+      "exit": "10:50:57",
+      "duration_s": 606,
+      "seated_s": 534,
+      "table": "T8"
+    },
+    {
+      "id": "v0037",
+      "customer": "c002",
+      "enter": "10:46:09",
+      "exit": "11:39:47",
+      "duration_s": 3218,
+      "seated_s": 2992,
+      "table": "T4"
+    },
+    {
+      "id": "v0038",
+      "customer": "c021",
+      "enter": "10:52:55",
+      "exit": "11:08:48",
+      "duration_s": 953,
+      "seated_s": 801,
+      "table": "T3"
+    },
+    {
+      "id": "v0039",
+      "customer": "c003",
+      "enter": "10:53:53",
+      "exit": "10:56:11",
+      "duration_s": 139,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0040",
+      "customer": "c020",
+      "enter": "10:59:33",
+      "exit": "11:58:55",
+      "duration_s": 3563,
+      "seated_s": 3142,
+      "table": "T8"
+    },
+    {
+      "id": "v0041",
+      "customer": "c008",
+      "enter": "11:00:14",
+      "exit": "11:04:12",
+      "duration_s": 239,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0042",
+      "customer": "c043",
+      "enter": "11:06:14",
+      "exit": "12:09:47",
+      "duration_s": 3814,
+      "seated_s": 3180,
+      "table": "T1"
+    },
+    {
+      "id": "v0043",
+      "customer": "c006",
+      "enter": "11:06:57",
+      "exit": "11:13:58",
+      "duration_s": 422,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0044",
+      "customer": "c034",
+      "enter": "11:09:08",
+      "exit": "11:42:50",
+      "duration_s": 2022,
+      "seated_s": 1720,
+      "table": "T3"
+    },
+    {
+      "id": "v0045",
+      "customer": "c035",
+      "enter": "11:10:13",
+      "exit": "11:13:21",
+      "duration_s": 188,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0046",
+      "customer": "c033",
+      "enter": "11:23:48",
+      "exit": "11:34:19",
+      "duration_s": 631,
+      "seated_s": 596,
+      "table": "T7"
+    },
+    {
+      "id": "v0047",
+      "customer": "c045",
+      "enter": "11:26:02",
+      "exit": "11:39:57",
+      "duration_s": 836,
+      "seated_s": 773,
+      "table": "T10"
+    },
+    {
+      "id": "v0048",
+      "customer": "c044",
+      "enter": "11:26:34",
+      "exit": "12:05:02",
+      "duration_s": 2309,
+      "seated_s": 2013,
+      "table": "T9"
+    },
+    {
+      "id": "v0049",
+      "customer": "c039",
+      "enter": "11:29:41",
+      "exit": "12:24:10",
+      "duration_s": 3269,
+      "seated_s": 2884,
+      "table": "T7"
+    },
+    {
+      "id": "v0050",
+      "customer": "c036",
+      "enter": "11:33:21",
+      "exit": "13:02:27",
+      "duration_s": 5347,
+      "seated_s": 4163,
+      "table": "T3"
+    },
+    {
+      "id": "v0051",
+      "customer": "c042",
+      "enter": "11:44:17",
+      "exit": "12:46:15",
+      "duration_s": 3719,
+      "seated_s": 3346,
+      "table": "T10"
+    },
+    {
+      "id": "v0052",
+      "customer": "c038",
+      "enter": "11:48:03",
+      "exit": "12:27:20",
+      "duration_s": 2357,
+      "seated_s": 1943,
+      "table": "T6"
+    },
+    {
+      "id": "v0053",
+      "customer": "c046",
+      "enter": "11:49:19",
+      "exit": "11:54:54",
+      "duration_s": 336,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0054",
+      "customer": "c040",
+      "enter": "11:53:04",
+      "exit": "13:21:22",
+      "duration_s": 5299,
+      "seated_s": 4977,
+      "table": "T2"
+    },
+    {
+      "id": "v0055",
+      "customer": "c037",
+      "enter": "11:55:26",
+      "exit": "12:54:42",
+      "duration_s": 3556,
+      "seated_s": 3345,
+      "table": "T8"
+    },
+    {
+      "id": "v0056",
+      "customer": "c041",
+      "enter": "11:58:30",
+      "exit": "12:09:20",
+      "duration_s": 650,
+      "seated_s": 570,
+      "table": "T5"
+    },
+    {
+      "id": "v0057",
+      "customer": "c056",
+      "enter": "12:03:17",
+      "exit": "12:05:20",
+      "duration_s": 124,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0058",
+      "customer": "c051",
+      "enter": "12:06:00",
+      "exit": "12:11:10",
+      "duration_s": 311,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0059",
+      "customer": "c055",
+      "enter": "12:08:29",
+      "exit": "12:12:52",
+      "duration_s": 263,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0060",
+      "customer": "c048",
+      "enter": "12:10:22",
+      "exit": "12:17:33",
+      "duration_s": 431,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0061",
+      "customer": "c039",
+      "enter": "12:10:30",
+      "exit": "12:15:45",
+      "duration_s": 316,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0062",
+      "customer": "c003",
+      "enter": "12:21:15",
+      "exit": "12:35:40",
+      "duration_s": 865,
+      "seated_s": 606,
+      "table": "T7"
+    },
+    {
+      "id": "v0063",
+      "customer": "c047",
+      "enter": "12:23:50",
+      "exit": "12:29:29",
+      "duration_s": 339,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0064",
+      "customer": "c048",
+      "enter": "12:24:24",
+      "exit": "13:12:13",
+      "duration_s": 2870,
+      "seated_s": 2368,
+      "table": "T1"
+    },
+    {
+      "id": "v0065",
+      "customer": "c003",
+      "enter": "12:25:52",
+      "exit": "12:50:21",
+      "duration_s": 1469,
+      "seated_s": 1057,
+      "table": "T4"
+    },
+    {
+      "id": "v0066",
+      "customer": "c057",
+      "enter": "12:28:04",
+      "exit": "13:23:15",
+      "duration_s": 3311,
+      "seated_s": 2639,
+      "table": "T7"
+    },
+    {
+      "id": "v0067",
+      "customer": "c050",
+      "enter": "12:32:52",
+      "exit": "13:33:43",
+      "duration_s": 3651,
+      "seated_s": 3101,
+      "table": "T6"
+    },
+    {
+      "id": "v0068",
+      "customer": "c052",
+      "enter": "12:34:52",
+      "exit": "12:37:42",
+      "duration_s": 170,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0069",
+      "customer": "c049",
+      "enter": "12:35:29",
+      "exit": "12:47:27",
+      "duration_s": 719,
+      "seated_s": 675,
+      "table": "T5"
+    },
+    {
+      "id": "v0070",
+      "customer": "c059",
+      "enter": "12:36:12",
+      "exit": "12:49:32",
+      "duration_s": 800,
+      "seated_s": 690,
+      "table": "T9"
+    },
+    {
+      "id": "v0071",
+      "customer": "c058",
+      "enter": "12:36:48",
+      "exit": "13:36:51",
+      "duration_s": 3603,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0072",
+      "customer": "c036",
+      "enter": "12:37:46",
+      "exit": "12:53:52",
+      "duration_s": 966,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0073",
+      "customer": "c053",
+      "enter": "12:49:22",
+      "exit": "14:01:09",
+      "duration_s": 4307,
+      "seated_s": 3993,
+      "table": "T10"
+    },
+    {
+      "id": "v0074",
+      "customer": "c060",
+      "enter": "12:50:08",
+      "exit": "13:00:25",
+      "duration_s": 618,
+      "seated_s": 494,
+      "table": "T5"
+    },
+    {
+      "id": "v0075",
+      "customer": "c006",
+      "enter": "12:51:29",
+      "exit": "12:57:18",
+      "duration_s": 349,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0076",
+      "customer": "c025",
+      "enter": "12:52:11",
+      "exit": "13:10:07",
+      "duration_s": 1076,
+      "seated_s": 904,
+      "table": "T4"
+    },
+    {
+      "id": "v0077",
+      "customer": "c039",
+      "enter": "12:54:29",
+      "exit": "13:04:30",
+      "duration_s": 602,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0078",
+      "customer": "c054",
+      "enter": "12:56:55",
+      "exit": "13:07:22",
+      "duration_s": 627,
+      "seated_s": 587,
+      "table": "T9"
+    },
+    {
+      "id": "v0079",
+      "customer": "c026",
+      "enter": "13:02:50",
+      "exit": "14:04:05",
+      "duration_s": 3675,
+      "seated_s": 3137,
+      "table": "T8"
+    },
+    {
+      "id": "v0080",
+      "customer": "c073",
+      "enter": "13:07:32",
+      "exit": "13:09:21",
+      "duration_s": 109,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0081",
+      "customer": "c066",
+      "enter": "13:09:46",
+      "exit": "13:57:28",
+      "duration_s": 2863,
+      "seated_s": 2574,
+      "table": "T1"
+    },
+    {
+      "id": "v0082",
+      "customer": "c077",
+      "enter": "13:11:58",
+      "exit": "13:51:47",
+      "duration_s": 2390,
+      "seated_s": 1967,
+      "table": "T5"
+    },
+    {
+      "id": "v0083",
+      "customer": "c068",
+      "enter": "13:12:26",
+      "exit": "13:42:10",
+      "duration_s": 1785,
+      "seated_s": 1585,
+      "table": "T3"
+    },
+    {
+      "id": "v0084",
+      "customer": "c070",
+      "enter": "13:17:50",
+      "exit": "13:23:01",
+      "duration_s": 311,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0085",
+      "customer": "c076",
+      "enter": "13:18:12",
+      "exit": "13:20:55",
+      "duration_s": 163,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0086",
+      "customer": "c079",
+      "enter": "13:18:27",
+      "exit": "14:34:26",
+      "duration_s": 4559,
+      "seated_s": 3464,
+      "table": "T4"
+    },
+    {
+      "id": "v0087",
+      "customer": "c063",
+      "enter": "13:19:04",
+      "exit": "13:38:09",
+      "duration_s": 1146,
+      "seated_s": 1051,
+      "table": "T9"
+    },
+    {
+      "id": "v0088",
+      "customer": "c074",
+      "enter": "13:22:33",
+      "exit": "13:27:51",
+      "duration_s": 318,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0089",
+      "customer": "c031",
+      "enter": "13:25:20",
+      "exit": "13:28:34",
+      "duration_s": 194,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0090",
+      "customer": "c061",
+      "enter": "13:25:39",
+      "exit": "13:28:11",
+      "duration_s": 152,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0091",
+      "customer": "c083",
+      "enter": "13:26:21",
+      "exit": "13:33:01",
+      "duration_s": 401,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0092",
+      "customer": "c075",
+      "enter": "13:27:26",
+      "exit": "13:33:58",
+      "duration_s": 392,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0093",
+      "customer": "c057",
+      "enter": "13:30:52",
+      "exit": "14:22:06",
+      "duration_s": 3075,
+      "seated_s": 2906,
+      "table": "T7"
+    },
+    {
+      "id": "v0094",
+      "customer": "c069",
+      "enter": "13:31:03",
+      "exit": "14:03:59",
+      "duration_s": 1977,
+      "seated_s": 1765,
+      "table": "T6"
+    },
+    {
+      "id": "v0095",
+      "customer": "c080",
+      "enter": "13:32:04",
+      "exit": "13:45:55",
+      "duration_s": 831,
+      "seated_s": 703,
+      "table": "T2"
+    },
+    {
+      "id": "v0096",
+      "customer": "c024",
+      "enter": "13:34:15",
+      "exit": "13:37:00",
+      "duration_s": 165,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0097",
+      "customer": "c085",
+      "enter": "13:34:15",
+      "exit": "13:48:35",
+      "duration_s": 860,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0098",
+      "customer": "c067",
+      "enter": "13:34:39",
+      "exit": "14:19:11",
+      "duration_s": 2673,
+      "seated_s": 2414,
+      "table": "T9"
+    },
+    {
+      "id": "v0099",
+      "customer": "c008",
+      "enter": "13:34:47",
+      "exit": "13:53:25",
+      "duration_s": 1119,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0100",
+      "customer": "c072",
+      "enter": "13:38:02",
+      "exit": "14:24:16",
+      "duration_s": 2774,
+      "seated_s": 2218,
+      "table": "T3"
+    },
+    {
+      "id": "v0101",
+      "customer": "c064",
+      "enter": "13:40:41",
+      "exit": "14:52:31",
+      "duration_s": 4310,
+      "seated_s": 3837,
+      "table": "T2"
+    },
+    {
+      "id": "v0102",
+      "customer": "c062",
+      "enter": "13:45:13",
+      "exit": "13:51:51",
+      "duration_s": 399,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0103",
+      "customer": "c001",
+      "enter": "13:49:43",
+      "exit": "13:52:36",
+      "duration_s": 173,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0104",
+      "customer": "c082",
+      "enter": "13:50:44",
+      "exit": "14:29:32",
+      "duration_s": 2329,
+      "seated_s": 1961,
+      "table": "T5"
+    },
+    {
+      "id": "v0105",
+      "customer": "c078",
+      "enter": "13:52:00",
+      "exit": "14:03:46",
+      "duration_s": 707,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0106",
+      "customer": "c071",
+      "enter": "13:56:17",
+      "exit": "14:16:21",
+      "duration_s": 1204,
+      "seated_s": 1035,
+      "table": "T1"
+    },
+    {
+      "id": "v0107",
+      "customer": "c081",
+      "enter": "13:57:03",
+      "exit": "13:58:43",
+      "duration_s": 100,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0108",
+      "customer": "c065",
+      "enter": "13:58:13",
+      "exit": "14:16:35",
+      "duration_s": 1102,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0109",
+      "customer": "c084",
+      "enter": "13:58:34",
+      "exit": "14:04:31",
+      "duration_s": 358,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0110",
+      "customer": "c096",
+      "enter": "14:00:47",
+      "exit": "15:06:36",
+      "duration_s": 3949,
+      "seated_s": 2831,
+      "table": "T9"
+    },
+    {
+      "id": "v0111",
+      "customer": "c091",
+      "enter": "14:05:16",
+      "exit": "14:09:11",
+      "duration_s": 236,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0112",
+      "customer": "c094",
+      "enter": "14:06:07",
+      "exit": "14:08:43",
+      "duration_s": 156,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0113",
+      "customer": "c104",
+      "enter": "14:10:56",
+      "exit": "14:39:19",
+      "duration_s": 1703,
+      "seated_s": 1487,
+      "table": "T10"
+    },
+    {
+      "id": "v0114",
+      "customer": "c066",
+      "enter": "14:14:22",
+      "exit": "14:29:40",
+      "duration_s": 918,
+      "seated_s": 713,
+      "table": "T1"
+    },
+    {
+      "id": "v0115",
+      "customer": "c095",
+      "enter": "14:20:11",
+      "exit": "14:56:40",
+      "duration_s": 2190,
+      "seated_s": 1811,
+      "table": "T8"
+    },
+    {
+      "id": "v0116",
+      "customer": "c101",
+      "enter": "14:24:15",
+      "exit": "14:50:05",
+      "duration_s": 1551,
+      "seated_s": 1416,
+      "table": "T3"
+    },
+    {
+      "id": "v0117",
+      "customer": "c073",
+      "enter": "14:24:16",
+      "exit": "14:34:39",
+      "duration_s": 624,
+      "seated_s": 454,
+      "table": "T7"
+    },
+    {
+      "id": "v0118",
+      "customer": "c102",
+      "enter": "14:24:28",
+      "exit": "15:50:38",
+      "duration_s": 5171,
+      "seated_s": 3928,
+      "table": "T5"
+    },
+    {
+      "id": "v0119",
+      "customer": "c093",
+      "enter": "14:25:15",
+      "exit": "15:53:05",
+      "duration_s": 5271,
+      "seated_s": 4560,
+      "table": "T1"
+    },
+    {
+      "id": "v0120",
+      "customer": "c086",
+      "enter": "14:25:55",
+      "exit": "14:59:13",
+      "duration_s": 1999,
+      "seated_s": 1710,
+      "table": "T6"
+    },
+    {
+      "id": "v0121",
+      "customer": "c005",
+      "enter": "14:27:57",
+      "exit": "14:30:10",
+      "duration_s": 134,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0122",
+      "customer": "c089",
+      "enter": "14:28:35",
+      "exit": "14:33:13",
+      "duration_s": 278,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0123",
+      "customer": "c098",
+      "enter": "14:30:57",
+      "exit": "14:33:46",
+      "duration_s": 170,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0124",
+      "customer": "c106",
+      "enter": "14:33:38",
+      "exit": "14:38:26",
+      "duration_s": 289,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0125",
+      "customer": "c105",
+      "enter": "14:36:42",
+      "exit": "14:39:58",
+      "duration_s": 197,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0126",
+      "customer": "c031",
+      "enter": "14:37:06",
+      "exit": "14:50:03",
+      "duration_s": 778,
+      "seated_s": 680,
+      "table": "T7"
+    },
+    {
+      "id": "v0127",
+      "customer": "c088",
+      "enter": "14:37:28",
+      "exit": "14:47:30",
+      "duration_s": 602,
+      "seated_s": 537,
+      "table": "T4"
+    },
+    {
+      "id": "v0128",
+      "customer": "c088",
+      "enter": "14:38:07",
+      "exit": "14:50:08",
+      "duration_s": 722,
+      "seated_s": 635,
+      "table": "T10"
+    },
+    {
+      "id": "v0129",
+      "customer": "c099",
+      "enter": "14:39:15",
+      "exit": "14:42:13",
+      "duration_s": 178,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0130",
+      "customer": "c092",
+      "enter": "14:40:32",
+      "exit": "14:53:23",
+      "duration_s": 771,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0131",
+      "customer": "c090",
+      "enter": "14:42:28",
+      "exit": "14:52:29",
+      "duration_s": 601,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0132",
+      "customer": "c100",
+      "enter": "14:45:00",
+      "exit": "15:56:20",
+      "duration_s": 4280,
+      "seated_s": 3581,
+      "table": "T10"
+    },
+    {
+      "id": "v0133",
+      "customer": "c097",
+      "enter": "14:53:23",
+      "exit": "15:43:33",
+      "duration_s": 3010,
+      "seated_s": 2616,
+      "table": "T4"
+    },
+    {
+      "id": "v0134",
+      "customer": "c087",
+      "enter": "14:53:52",
+      "exit": "15:23:49",
+      "duration_s": 1798,
+      "seated_s": 1550,
+      "table": "T8"
+    },
+    {
+      "id": "v0135",
+      "customer": "c087",
+      "enter": "14:57:13",
+      "exit": "14:59:48",
+      "duration_s": 155,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0136",
+      "customer": "c103",
+      "enter": "14:57:38",
+      "exit": "15:51:11",
+      "duration_s": 3214,
+      "seated_s": 2968,
+      "table": "T7"
+    },
+    {
+      "id": "v0137",
+      "customer": "c107",
+      "enter": "15:00:40",
+      "exit": "15:49:15",
+      "duration_s": 2916,
+      "seated_s": 2708,
+      "table": "T6"
+    },
+    {
+      "id": "v0138",
+      "customer": "c107",
+      "enter": "15:02:41",
+      "exit": "15:08:10",
+      "duration_s": 329,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0139",
+      "customer": "c114",
+      "enter": "15:03:32",
+      "exit": "15:06:01",
+      "duration_s": 150,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0140",
+      "customer": "c113",
+      "enter": "15:06:28",
+      "exit": "15:56:46",
+      "duration_s": 3018,
+      "seated_s": 2822,
+      "table": "T3"
+    },
+    {
+      "id": "v0141",
+      "customer": "c116",
+      "enter": "15:07:37",
+      "exit": "15:57:02",
+      "duration_s": 2966,
+      "seated_s": 2589,
+      "table": "T9"
+    },
+    {
+      "id": "v0142",
+      "customer": "c112",
+      "enter": "15:13:11",
+      "exit": "16:00:35",
+      "duration_s": 2844,
+      "seated_s": 2052,
+      "table": "T2"
+    },
+    {
+      "id": "v0143",
+      "customer": "c058",
+      "enter": "15:19:36",
+      "exit": "15:21:17",
+      "duration_s": 102,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0144",
+      "customer": "c043",
+      "enter": "15:22:10",
+      "exit": "15:26:00",
+      "duration_s": 230,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0145",
+      "customer": "c109",
+      "enter": "15:25:02",
+      "exit": "16:31:03",
+      "duration_s": 3961,
+      "seated_s": 3339,
+      "table": "T8"
+    },
+    {
+      "id": "v0146",
+      "customer": "c000",
+      "enter": "15:26:11",
+      "exit": "15:30:01",
+      "duration_s": 231,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0147",
+      "customer": "c110",
+      "enter": "15:38:03",
+      "exit": "15:40:15",
+      "duration_s": 132,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0148",
+      "customer": "c033",
+      "enter": "15:41:56",
+      "exit": "15:45:54",
+      "duration_s": 238,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0149",
+      "customer": "c111",
+      "enter": "15:53:08",
+      "exit": "16:06:01",
+      "duration_s": 774,
+      "seated_s": 597,
+      "table": "T7"
+    },
+    {
+      "id": "v0150",
+      "customer": "c108",
+      "enter": "15:55:02",
+      "exit": "16:01:03",
+      "duration_s": 362,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0151",
+      "customer": "c115",
+      "enter": "15:58:14",
+      "exit": "16:02:49",
+      "duration_s": 276,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0152",
+      "customer": "c005",
+      "enter": "16:01:48",
+      "exit": "16:51:21",
+      "duration_s": 2974,
+      "seated_s": 2595,
+      "table": "T7"
+    },
+    {
+      "id": "v0153",
+      "customer": "c047",
+      "enter": "16:08:50",
+      "exit": "16:37:34",
+      "duration_s": 1724,
+      "seated_s": 1548,
+      "table": "T3"
+    },
+    {
+      "id": "v0154",
+      "customer": "c118",
+      "enter": "16:20:36",
+      "exit": "17:09:06",
+      "duration_s": 2910,
+      "seated_s": 2329,
+      "table": "T4"
+    },
+    {
+      "id": "v0155",
+      "customer": "c010",
+      "enter": "16:23:11",
+      "exit": "16:46:48",
+      "duration_s": 1418,
+      "seated_s": 1028,
+      "table": "T9"
+    },
+    {
+      "id": "v0156",
+      "customer": "c125",
+      "enter": "16:30:51",
+      "exit": "17:16:50",
+      "duration_s": 2759,
+      "seated_s": 2166,
+      "table": "T5"
+    },
+    {
+      "id": "v0157",
+      "customer": "c120",
+      "enter": "16:30:52",
+      "exit": "16:55:21",
+      "duration_s": 1470,
+      "seated_s": 1097,
+      "table": "T2"
+    },
+    {
+      "id": "v0158",
+      "customer": "c121",
+      "enter": "16:31:47",
+      "exit": "16:33:25",
+      "duration_s": 98,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0159",
+      "customer": "c124",
+      "enter": "16:33:13",
+      "exit": "16:43:50",
+      "duration_s": 637,
+      "seated_s": 530,
+      "table": "T8"
+    },
+    {
+      "id": "v0160",
+      "customer": "c122",
+      "enter": "16:33:44",
+      "exit": "17:44:21",
+      "duration_s": 4238,
+      "seated_s": 3850,
+      "table": "T6"
+    },
+    {
+      "id": "v0161",
+      "customer": "c117",
+      "enter": "16:38:32",
+      "exit": "17:43:39",
+      "duration_s": 3907,
+      "seated_s": 2738,
+      "table": "T8"
+    },
+    {
+      "id": "v0162",
+      "customer": "c119",
+      "enter": "16:46:06",
+      "exit": "17:22:12",
+      "duration_s": 2166,
+      "seated_s": 1518,
+      "table": "T2"
+    },
+    {
+      "id": "v0163",
+      "customer": "c123",
+      "enter": "16:58:04",
+      "exit": "18:03:56",
+      "duration_s": 3952,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0164",
+      "customer": "c129",
+      "enter": "17:02:13",
+      "exit": "18:14:34",
+      "duration_s": 4341,
+      "seated_s": 3263,
+      "table": "T10"
+    },
+    {
+      "id": "v0165",
+      "customer": "c128",
+      "enter": "17:02:20",
+      "exit": "17:51:37",
+      "duration_s": 2958,
+      "seated_s": 2698,
+      "table": "T9"
+    },
+    {
+      "id": "v0166",
+      "customer": "c136",
+      "enter": "17:02:57",
+      "exit": "17:58:34",
+      "duration_s": 3338,
+      "seated_s": 2394,
+      "table": "T3"
+    },
+    {
+      "id": "v0167",
+      "customer": "c131",
+      "enter": "17:04:50",
+      "exit": "18:24:32",
+      "duration_s": 4783,
+      "seated_s": 3640,
+      "table": "T7"
+    },
+    {
+      "id": "v0168",
+      "customer": "c133",
+      "enter": "17:15:18",
+      "exit": "17:37:24",
+      "duration_s": 1327,
+      "seated_s": 1248,
+      "table": "T4"
+    },
+    {
+      "id": "v0169",
+      "customer": "c023",
+      "enter": "17:23:41",
+      "exit": "18:32:11",
+      "duration_s": 4111,
+      "seated_s": 3122,
+      "table": "T5"
+    },
+    {
+      "id": "v0170",
+      "customer": "c135",
+      "enter": "17:32:19",
+      "exit": "17:37:18",
+      "duration_s": 300,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0171",
+      "customer": "c132",
+      "enter": "17:36:07",
+      "exit": "17:42:58",
+      "duration_s": 412,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0172",
+      "customer": "c137",
+      "enter": "17:36:36",
+      "exit": "17:48:42",
+      "duration_s": 726,
+      "seated_s": 649,
+      "table": "T1"
+    },
+    {
+      "id": "v0173",
+      "customer": "c130",
+      "enter": "17:38:15",
+      "exit": "17:41:29",
+      "duration_s": 195,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0174",
+      "customer": "c138",
+      "enter": "17:39:41",
+      "exit": "17:49:54",
+      "duration_s": 614,
+      "seated_s": 559,
+      "table": "T2"
+    },
+    {
+      "id": "v0175",
+      "customer": "c134",
+      "enter": "17:49:14",
+      "exit": "19:02:22",
+      "duration_s": 4389,
+      "seated_s": 3624,
+      "table": "T1"
+    },
+    {
+      "id": "v0176",
+      "customer": "c126",
+      "enter": "17:51:18",
+      "exit": "17:53:02",
+      "duration_s": 105,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0177",
+      "customer": "c127",
+      "enter": "17:58:50",
+      "exit": "18:00:23",
+      "duration_s": 93,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0178",
+      "customer": "c032",
+      "enter": "18:00:01",
+      "exit": "18:25:28",
+      "duration_s": 1528,
+      "seated_s": 1245,
+      "table": "T4"
+    },
+    {
+      "id": "v0179",
+      "customer": "c154",
+      "enter": "18:09:28",
+      "exit": "18:29:30",
+      "duration_s": 1203,
+      "seated_s": 852,
+      "table": "T9"
+    },
+    {
+      "id": "v0180",
+      "customer": "c143",
+      "enter": "18:12:25",
+      "exit": "18:24:45",
+      "duration_s": 741,
+      "seated_s": 586,
+      "table": "T10"
+    },
+    {
+      "id": "v0181",
+      "customer": "c147",
+      "enter": "18:16:50",
+      "exit": "18:29:45",
+      "duration_s": 776,
+      "seated_s": 622,
+      "table": "T2"
+    },
+    {
+      "id": "v0182",
+      "customer": "c152",
+      "enter": "18:19:17",
+      "exit": "19:41:16",
+      "duration_s": 4920,
+      "seated_s": 4449,
+      "table": "T10"
+    },
+    {
+      "id": "v0183",
+      "customer": "c150",
+      "enter": "18:20:19",
+      "exit": "19:15:43",
+      "duration_s": 3324,
+      "seated_s": 2368,
+      "table": "T5"
+    },
+    {
+      "id": "v0184",
+      "customer": "c149",
+      "enter": "18:25:19",
+      "exit": "19:42:26",
+      "duration_s": 4627,
+      "seated_s": 4018,
+      "table": "T2"
+    },
+    {
+      "id": "v0185",
+      "customer": "c144",
+      "enter": "18:28:38",
+      "exit": "19:22:57",
+      "duration_s": 3260,
+      "seated_s": 3018,
+      "table": "T3"
+    },
+    {
+      "id": "v0186",
+      "customer": "c142",
+      "enter": "18:35:24",
+      "exit": "18:42:11",
+      "duration_s": 408,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0187",
+      "customer": "c139",
+      "enter": "18:37:09",
+      "exit": "18:41:39",
+      "duration_s": 270,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0188",
+      "customer": "c140",
+      "enter": "18:39:44",
+      "exit": "19:57:31",
+      "duration_s": 4667,
+      "seated_s": 3653,
+      "table": "T7"
+    },
+    {
+      "id": "v0189",
+      "customer": "c141",
+      "enter": "18:40:59",
+      "exit": "19:36:01",
+      "duration_s": 3302,
+      "seated_s": 2892,
+      "table": "T8"
+    },
+    {
+      "id": "v0190",
+      "customer": "c153",
+      "enter": "18:42:03",
+      "exit": "18:53:16",
+      "duration_s": 674,
+      "seated_s": 630,
+      "table": "T4"
+    },
+    {
+      "id": "v0191",
+      "customer": "c059",
+      "enter": "18:44:38",
+      "exit": "19:01:54",
+      "duration_s": 1037,
+      "seated_s": 968,
+      "table": "T6"
+    },
+    {
+      "id": "v0192",
+      "customer": "c151",
+      "enter": "18:46:20",
+      "exit": "19:27:23",
+      "duration_s": 2464,
+      "seated_s": 2235,
+      "table": "T9"
+    },
+    {
+      "id": "v0193",
+      "customer": "c144",
+      "enter": "18:52:14",
+      "exit": "19:48:51",
+      "duration_s": 3398,
+      "seated_s": 3066,
+      "table": "T4"
+    },
+    {
+      "id": "v0194",
+      "customer": "c146",
+      "enter": "18:57:23",
+      "exit": "19:00:17",
+      "duration_s": 175,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0195",
+      "customer": "c148",
+      "enter": "18:59:07",
+      "exit": "19:00:51",
+      "duration_s": 105,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0196",
+      "customer": "c145",
+      "enter": "18:59:08",
+      "exit": "19:43:57",
+      "duration_s": 2689,
+      "seated_s": 2025,
+      "table": "T1"
+    },
+    {
+      "id": "v0197",
+      "customer": "c165",
+      "enter": "19:00:11",
+      "exit": "20:00:00",
+      "duration_s": 3589,
+      "seated_s": 2960,
+      "table": "T6"
+    },
+    {
+      "id": "v0198",
+      "customer": "c166",
+      "enter": "19:02:51",
+      "exit": "19:31:24",
+      "duration_s": 1714,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0199",
+      "customer": "c155",
+      "enter": "19:03:38",
+      "exit": "20:00:00",
+      "duration_s": 3382,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0200",
+      "customer": "c161",
+      "enter": "19:07:39",
+      "exit": "19:13:57",
+      "duration_s": 379,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0201",
+      "customer": "c008",
+      "enter": "19:11:01",
+      "exit": "20:00:00",
+      "duration_s": 2939,
+      "seated_s": 2346,
+      "table": "T5"
+    },
+    {
+      "id": "v0202",
+      "customer": "c167",
+      "enter": "19:22:59",
+      "exit": "19:25:06",
+      "duration_s": 127,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0203",
+      "customer": "c163",
+      "enter": "19:24:02",
+      "exit": "20:00:00",
+      "duration_s": 2158,
+      "seated_s": 1589,
+      "table": "T3"
+    },
+    {
+      "id": "v0204",
+      "customer": "c157",
+      "enter": "19:24:44",
+      "exit": "19:34:57",
+      "duration_s": 613,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0205",
+      "customer": "c160",
+      "enter": "19:29:39",
+      "exit": "19:54:01",
+      "duration_s": 1462,
+      "seated_s": 1348,
+      "table": "T9"
+    },
+    {
+      "id": "v0206",
+      "customer": "c162",
+      "enter": "19:34:56",
+      "exit": "20:00:00",
+      "duration_s": 1504,
+      "seated_s": 1100,
+      "table": "T10"
+    },
+    {
+      "id": "v0207",
+      "customer": "c159",
+      "enter": "19:39:51",
+      "exit": "20:00:00",
+      "duration_s": 1209,
+      "seated_s": 856,
+      "table": "T8"
+    },
+    {
+      "id": "v0208",
+      "customer": "c006",
+      "enter": "19:39:52",
+      "exit": "19:44:06",
+      "duration_s": 255,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0209",
+      "customer": "c043",
+      "enter": "19:45:49",
+      "exit": "19:53:12",
+      "duration_s": 444,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0210",
+      "customer": "c156",
+      "enter": "19:51:09",
+      "exit": "19:57:03",
+      "duration_s": 355,
+      "seated_s": 0,
+      "table": null
+    },
+    {
+      "id": "v0211",
+      "customer": "c158",
+      "enter": "19:51:50",
+      "exit": "20:00:00",
+      "duration_s": 490,
+      "seated_s": 463,
+      "table": "T4"
+    },
+    {
+      "id": "v0212",
+      "customer": "c164",
+      "enter": "19:54:26",
+      "exit": "20:00:00",
+      "duration_s": 334,
+      "seated_s": 281,
+      "table": "T2"
+    },
+    {
+      "id": "v0213",
+      "customer": "c153",
+      "enter": "19:59:28",
+      "exit": "20:00:00",
+      "duration_s": 32,
+      "seated_s": 0,
+      "table": null
+    }
+  ]
+}
