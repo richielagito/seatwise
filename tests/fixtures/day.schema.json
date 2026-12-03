@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seatwise.dev/schemas/day.schema.json",
+  "title": "Seatwise Day Export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "meta",
+    "summary",
+    "hourly",
+    "occupancy",
+    "tables",
+    "dwell_histogram",
+    "visits"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "venue",
+        "camera",
+        "date",
+        "open",
+        "close",
+        "timezone",
+        "source",
+        "pipeline",
+        "seated_threshold_s",
+        "video"
+      ],
+      "properties": {
+        "venue": { "type": "string" },
+        "camera": { "type": "string" },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "open": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "close": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "timezone": { "type": "string" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "url", "license"],
+          "properties": {
+            "title": { "type": "string" },
+            "url": { "type": "string" },
+            "license": { "type": "string" }
+          }
+        },
+        "pipeline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "detector", "tracker", "reid", "fps_sampled"],
+          "properties": {
+            "version": { "type": "string" },
+            "detector": { "type": "string" },
+            "tracker": { "type": "string" },
+            "reid": { "type": "string" },
+            "fps_sampled": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "seated_threshold_s": { "type": "number", "minimum": 0 },
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "poster", "clock_start", "speed"],
+          "properties": {
+            "src": { "type": "string" },
+            "poster": { "type": "string" },
+            "clock_start": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+            },
+            "speed": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "sample_day": { "type": "boolean" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries",
+        "exits",
+        "unique_customers",
+        "avg_visit_s",
+        "median_visit_s",
+        "avg_seated_s",
+        "seated_share",
+        "peak_hour",
+        "peak_occupancy",
+        "peak_occupancy_at",
+        "table_utilization"
+      ],
+      "properties": {
+        "entries": { "type": "integer", "minimum": 0 },
+        "exits": { "type": "integer", "minimum": 0 },
+        "unique_customers": { "type": "integer", "minimum": 0 },
+        "avg_visit_s": { "type": "number", "minimum": 0 },
+        "median_visit_s": { "type": "number", "minimum": 0 },
+        "avg_seated_s": { "type": "number", "minimum": 0 },
+        "seated_share": { "type": "number", "minimum": 0, "maximum": 1 },
+        "peak_hour": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "peak_occupancy": { "type": "integer", "minimum": 0 },
+        "peak_occupancy_at": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "table_utilization": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "hourly": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hour", "entries", "exits", "avg_occupancy", "max_occupancy"],
+        "properties": {
+          "hour": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "entries": { "type": "integer", "minimum": 0 },
+          "exits": { "type": "integer", "minimum": 0 },
+          "avg_occupancy": { "type": "number", "minimum": 0 },
+          "max_occupancy": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "occupancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bin_minutes", "series"],
+      "properties": {
+        "bin_minutes": { "type": "number", "exclusiveMinimum": 0 },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t", "people", "seated"],
+            "properties": {
+              "t": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "people": { "type": "integer", "minimum": 0 },
+              "seated": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "seats", "utilization", "bins"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "seats": { "type": "integer", "minimum": 0 },
+          "utilization": { "type": "number", "minimum": 0, "maximum": 1 },
+          "bins": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "dwell_histogram": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "min_s", "max_s", "seated", "not_seated"],
+        "properties": {
+          "label": { "type": "string" },
+          "min_s": { "type": "number", "minimum": 0 },
+          "max_s": { "type": ["number", "null"], "minimum": 0 },
+          "seated": { "type": "integer", "minimum": 0 },
+          "not_seated": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "visits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "customer", "enter", "exit", "duration_s", "seated_s", "table"],
+        "properties": {
+          "id": { "type": "string" },
+          "customer": { "type": "string" },
+          "enter": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "exit": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "duration_s": { "type": "number", "minimum": 0 },
+          "seated_s": { "type": "number", "minimum": 0 },
+          "table": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
