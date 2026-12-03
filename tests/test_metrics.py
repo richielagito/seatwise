@@ -318,3 +318,105 @@ def test_custom_bin_minutes_and_auto_open_close() -> None:
     assert day["occupancy"]["bin_minutes"] == 30
     assert len(day["occupancy"]["series"]) == 2
     assert len(day["tables"][0]["bins"]) == 2
+
+
+def test_occupancy_counts_concurrent_not_sequential() -> None:
+    cfg = _make_cfg()
+    meta = _make_meta("08:00:00")
+    visits = [
+        # Two sequential takeaway visits inside [08:00, 08:15) -> peak concurrent is 1
+        Visit(
+            track_id=1,
+            enter_t=0.0,
+            exit_t=240.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=0.0,
+            table_id=None,
+            table_s={},
+        ),
+        Visit(
+            track_id=2,
+            enter_t=300.0,
+            exit_t=540.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=0.0,
+            table_id=None,
+            table_s={},
+        ),
+        # Two overlapping visits inside [08:15, 08:30) -> peak concurrent is 2
+        Visit(
+            track_id=3,
+            enter_t=900.0,
+            exit_t=1500.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=480.0,
+            table_id="t1",
+            table_s={"t1": 480.0},
+        ),
+        Visit(
+            track_id=4,
+            enter_t=1100.0,
+            exit_t=1700.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=0.0,
+            table_id=None,
+            table_s={},
+        ),
+    ]
+
+    day = build_day(
+        visits,
+        _standin_customers(visits),
+        cfg,
+        meta,
+        seated_threshold_s=60,
+        bin_minutes=15,
+        open_close=("08:00", "08:30"),
+    )
+
+    assert day["occupancy"]["series"][0] == {"t": "08:00", "people": 1, "seated": 0}
+    assert day["occupancy"]["series"][1] == {"t": "08:15", "people": 2, "seated": 1}
+    assert day["summary"]["peak_occupancy"] == 2
+    assert day["summary"]["peak_occupancy_at"] == "08:15"
+
+
+def test_peak_hour_tie_picks_earliest() -> None:
+    cfg = _make_cfg()
+    meta = _make_meta("08:00:00")
+    visits = [
+        Visit(
+            track_id=1,
+            enter_t=60.0,  # 08:01
+            exit_t=360.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=0.0,
+            table_id=None,
+            table_s={},
+        ),
+        Visit(
+            track_id=2,
+            enter_t=3660.0,  # 09:01
+            exit_t=3960.0,
+            entered_via_door=True,
+            exited_via_door=True,
+            seated_s=0.0,
+            table_id=None,
+            table_s={},
+        ),
+    ]
+
+    day = build_day(
+        visits,
+        _standin_customers(visits),
+        cfg,
+        meta,
+        seated_threshold_s=60,
+        open_close=("08:00", "10:00"),
+    )
+
+    assert day["summary"]["peak_hour"] == "08:00"

@@ -68,6 +68,26 @@ def _visit_table_seconds(visit: Visit) -> dict[str, float]:
     return {}
 
 
+def _max_concurrent(intervals: list[tuple[datetime, datetime]]) -> int:
+    """Return the maximum number of intervals active at the same instant."""
+    events: list[tuple[datetime, int, int]] = []
+    for start, end in intervals:
+        if start == end:
+            events.append((start, 1, 1))
+            events.append((end, 2, -1))
+        else:
+            events.append((start, 1, 1))
+            events.append((end, 0, -1))
+    events.sort()
+    current = 0
+    peak = 0
+    for _, _, delta in events:
+        current += delta
+        if current > peak:
+            peak = current
+    return peak
+
+
 def build_day(
     visits: list[Visit],
     customers: dict[int, str],
@@ -187,25 +207,30 @@ def build_day(
 
     occupancy_series: list[dict[str, Any]] = []
     for b_start, b_end in slot_bounds:
-        people = 0
-        seated = 0
+        people_intervals: list[tuple[datetime, datetime]] = []
+        seated_intervals: list[tuple[datetime, datetime]] = []
         for v, enter_dt, exit_dt in timed_visits:
             overlaps = (enter_dt < b_end and exit_dt > b_start) or (
                 enter_dt == exit_dt and b_start <= enter_dt < b_end
             )
             if overlaps:
-                people += 1
+                clipped = (max(enter_dt, b_start), min(exit_dt, b_end))
+                people_intervals.append(clipped)
                 if v.seated_s > 0:
-                    seated += 1
+                    seated_intervals.append(clipped)
         occupancy_series.append(
             {
                 "t": b_start.strftime("%H:%M"),
-                "people": people,
-                "seated": seated,
+                "people": _max_concurrent(people_intervals),
+                "seated": _max_concurrent(seated_intervals),
             }
         )
 
     # Per-table bin fractions and utilization
+    # ponytail: Visit stores total table_s without per-table timestamps, so seated time is
+    # spread proportionally across the visit's bins (and occupancy seated counts use visit-level
+    # seated_s > 0); record (table_id, start_t, end_t) intervals in events.py if per-slot seated
+    # timing needs to distinguish queuing vs. sitting or sequential table changes.
     tables_payload: list[dict[str, Any]] = []
     for table in cfg.tables:
         bin_occ = [0.0] * n_bins
