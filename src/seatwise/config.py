@@ -94,6 +94,8 @@ def _parse_entrance(raw: Any, frame_size: tuple[int, int]) -> Line | None:
 
     a = _parse_point(raw["a"], "entrance")
     b = _parse_point(raw["b"], "entrance")
+    if a == b:
+        raise ConfigError("Zone 'entrance' endpoints 'a' and 'b' must be distinct.")
     _validate_point_in_frame(a, frame_size, "entrance")
     _validate_point_in_frame(b, frame_size, "entrance")
 
@@ -119,7 +121,10 @@ def _parse_tables(raw: Any, frame_size: tuple[int, int]) -> list[Table]:
             if key not in item:
                 raise ConfigError(f"Table entry is missing required key '{key}': {item!r}.")
 
-        table_id = str(item["id"])
+        raw_id = item["id"]
+        if raw_id is None or not str(raw_id).strip():
+            raise ConfigError(f"Table entry must have a non-empty 'id': {item!r}.")
+        table_id = str(raw_id)
         if table_id in seen_ids:
             raise ConfigError(f"Duplicate table id '{table_id}'.")
         seen_ids.add(table_id)
@@ -152,7 +157,10 @@ def load_config(path: Path, frame_size: tuple[int, int] | None = None) -> Camera
     except OSError as exc:
         raise ConfigError(f"Could not read config file '{cfg_path}': {exc}") from exc
 
-    data = yaml.safe_load(content)
+    try:
+        data = yaml.safe_load(content)
+    except yaml.YAMLError as exc:
+        raise ConfigError(f"Could not parse YAML in config file '{cfg_path}': {exc}") from exc
     if not isinstance(data, dict):
         raise ConfigError(f"Config file '{cfg_path}' must contain a YAML mapping.")
 

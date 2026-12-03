@@ -37,3 +37,9 @@ def test_side_of_line_signs() -> None:
     assert neg in (-1, 1)
     assert pos == -neg
     assert on_line == 0
+
+
+def test_point_in_polygon_degenerate() -> None:
+    assert point_in_polygon((0.0, 0.0), []) is False
+    assert point_in_polygon((0.0, 0.0), [(0.0, 0.0), (10.0, 0.0)]) is False
+    assert point_in_polygon((5.0, 0.0), [(0.0, 0.0), (5.0, 0.0), (10.0, 0.0)]) is False

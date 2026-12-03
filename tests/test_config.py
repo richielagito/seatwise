@@ -155,3 +155,52 @@ tables: []
         load_config(cfg_path)
 
     assert "entrance" in str(exc_info.value)
+
+
+def test_load_config_malformed_yaml(tmp_path: Path) -> None:
+    cfg_path = tmp_path / "zones.yaml"
+    cfg_path.write_text("name: [unclosed", encoding="utf-8")
+
+    with pytest.raises(ConfigError):
+        load_config(cfg_path)
+
+
+def test_load_config_degenerate_entrance(tmp_path: Path) -> None:
+    cfg_path = tmp_path / "zones.yaml"
+    cfg_path.write_text(
+        """
+name: cafe-front
+frame_size: [1280, 720]
+entrance:
+  a: [100, 50]
+  b: [100, 50]
+  inside: 1
+tables: []
+""".strip(),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(cfg_path)
+
+    assert "entrance" in str(exc_info.value)
+
+
+def test_load_config_empty_table_id(tmp_path: Path) -> None:
+    cfg_path = tmp_path / "zones.yaml"
+    cfg_path.write_text(
+        """
+name: cafe-front
+frame_size: [1280, 720]
+entrance: null
+tables:
+  - id: null
+    label: Table 1
+    seats: 2
+    polygon: [[10, 10], [50, 10], [50, 50], [10, 50]]
+""".strip(),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ConfigError):
+        load_config(cfg_path)
