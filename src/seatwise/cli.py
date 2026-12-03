@@ -1,4 +1,4 @@
-"""Command-line interface for Seatwise (``seatwise run``)."""
+"""Command-line interface for Seatwise (``seatwise run``, ``seatwise draw-zones``)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from seatwise.annotate import Annotator
 from seatwise.config import ConfigError, load_config
+from seatwise.draw_zones import draw_zones_interactive
 from seatwise.events import build_visits
 from seatwise.export import write_outputs
 from seatwise.metrics import DayMeta, build_day
@@ -165,6 +166,23 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Skip writing annotated.mp4, annotated.gif, and poster.jpg.",
     )
 
+    draw_parser = subparsers.add_parser(
+        "draw-zones",
+        help="Interactively draw entrance line and table polygons on the first video frame.",
+    )
+    draw_parser.add_argument("video", type=Path, help="Input video file path.")
+    draw_parser.add_argument(
+        "--out",
+        type=Path,
+        required=True,
+        help="Output camera zones YAML path (e.g. zones.yaml).",
+    )
+    draw_parser.add_argument(
+        "--name",
+        default="",
+        help="Camera name written to zones YAML (defaults to video filename stem).",
+    )
+
     return parser
 
 
@@ -274,6 +292,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_draw_zones(args: argparse.Namespace) -> int:
+    draw_zones_interactive(
+        args.video,
+        args.out,
+        name=args.name.strip() or None,
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point for the ``seatwise`` console script."""
     parser = _build_parser()
@@ -281,6 +308,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "run":
             return _cmd_run(args)
+        if args.command == "draw-zones":
+            return _cmd_draw_zones(args)
         parser.error(f"Unknown command: {args.command}")
     except (ConfigError, FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"seatwise: error: {exc}", file=sys.stderr)

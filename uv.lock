@@ -2485,6 +2485,11 @@ dependencies = [
     { name = "supervision" },
 ]
 
+[package.optional-dependencies]
+gui = [
+    { name = "matplotlib" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "jsonschema" },
@@ -2495,6 +2500,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "av", specifier = ">=14.2" },
+    { name = "matplotlib", marker = "extra == 'gui'" },
     { name = "numpy" },
     { name = "opencv-python-headless" },
     { name = "pillow" },
@@ -2503,6 +2509,7 @@ requires-dist = [
     { name = "scipy" },
     { name = "supervision" },
 ]
+provides-extras = ["gui"]
 
 [package.metadata.requires-dev]
 dev = [

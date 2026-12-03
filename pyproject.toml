@@ -20,6 +20,11 @@ dependencies = [
     "supervision",
 ]
 
+[project.optional-dependencies]
+gui = [
+    "matplotlib",
+]
+
 [project.scripts]
 seatwise = "seatwise.cli:main"
 
