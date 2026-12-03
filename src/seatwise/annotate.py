@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 from types import TracebackType
+from typing import Any
 
+import av
 import cv2
 import numpy as np
 import supervision as sv
@@ -77,7 +80,8 @@ class Annotator:
         self.gif_width = int(gif_width)
         self.poster_path = Path(poster_path) if poster_path is not None else None
 
-        self._writer: cv2.VideoWriter | None = None
+        self._container: Any | None = None
+        self._stream: Any | None = None
         self._closed = False
         self._poster_written = False
 
@@ -117,18 +121,43 @@ class Annotator:
     ) -> None:
         self.close()
 
-    def _ensure_writer(self, frame_shape: tuple[int, int]) -> cv2.VideoWriter:
-        if self._writer is not None:
-            return self._writer
+    @staticmethod
+    def _select_h264_codec() -> str:
+        for candidate in ("libx264", "libopenh264", "h264"):
+            if candidate in av.codecs_available:
+                return candidate
+        raise RuntimeError(
+            "No H.264 encoder available in PyAV (checked libx264, libopenh264, h264)."
+        )
+
+    def _ensure_writer(self, frame_shape: tuple[int, int]) -> tuple[Any, Any]:
+        if self._container is not None and self._stream is not None:
+            return self._container, self._stream
+
         h, w = frame_shape
+        even_w = w + (w % 2)
+        even_h = h + (h % 2)
+        codec_name = self._select_h264_codec()
+        rate = Fraction(self.fps).limit_denominator(10000)
+        if rate <= 0:
+            raise ValueError(f"fps must be > 0, got {self.fps}.")
+
         self.out_mp4.parent.mkdir(parents=True, exist_ok=True)
-        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-        writer = cv2.VideoWriter(str(self.out_mp4), fourcc, self.fps, (w, h))
-        if not writer.isOpened():
-            writer.release()
-            raise RuntimeError(f"Could not open VideoWriter for {self.out_mp4}")
-        self._writer = writer
-        return writer
+        container = av.open(str(self.out_mp4), mode="w", options={"movflags": "+faststart"})
+        try:
+            stream = container.add_stream(codec_name, rate=rate)
+            stream.width = even_w
+            stream.height = even_h
+            stream.pix_fmt = "yuv420p"
+            if codec_name == "libx264":
+                stream.options = {"crf": "23", "preset": "veryfast"}
+        except Exception:
+            container.close()
+            raise
+
+        self._container = container
+        self._stream = stream
+        return container, stream
 
     def _update_door_state(self, track_id: int, point: tuple[float, float]) -> int:
         entrance = self.cfg.entrance
@@ -348,8 +377,16 @@ class Annotator:
             raise RuntimeError("Cannot write to a closed Annotator.")
 
         annotated = self.annotate_frame(t, frame, detections)
-        writer = self._ensure_writer((annotated.shape[0], annotated.shape[1]))
-        writer.write(annotated)
+        h, w = annotated.shape[:2]
+        container, stream = self._ensure_writer((h, w))
+        mp4_frame = (
+            cv2.copyMakeBorder(annotated, 0, h % 2, 0, w % 2, cv2.BORDER_REPLICATE)
+            if (h % 2 != 0 or w % 2 != 0)
+            else annotated
+        )
+        video_frame = av.VideoFrame.from_ndarray(mp4_frame, format="bgr24")
+        for packet in stream.encode(video_frame):
+            container.mux(packet)
 
         if self.poster_path is not None and not self._poster_written:
             self.poster_path.parent.mkdir(parents=True, exist_ok=True)
@@ -381,9 +418,17 @@ class Annotator:
             return
         self._closed = True
 
-        if self._writer is not None:
-            self._writer.release()
-            self._writer = None
+        if self._container is not None:
+            container = self._container
+            stream = self._stream
+            self._container = None
+            self._stream = None
+            try:
+                if stream is not None:
+                    for packet in stream.encode():
+                        container.mux(packet)
+            finally:
+                container.close()
 
         if self._gif_frames:
             gif_path = self.out_mp4.with_suffix(".gif")

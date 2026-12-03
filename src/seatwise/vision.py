@@ -77,6 +77,9 @@ class RfDetrDetector:
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore", category=DeprecationWarning, module=r"rfdetr\..*")
                 warnings.filterwarnings("ignore", category=FutureWarning, module=r"rfdetr\..*")
+                warnings.filterwarnings(
+                    "ignore", category=FutureWarning, message=r".*RFDETRSmall.*"
+                )
                 self._model = model_cls()
         finally:
             if prev_rf_home is None:
@@ -100,7 +103,7 @@ class RfDetrDetector:
         elif detections.class_id is not None:
             mask = np.asarray(detections.class_id) == _COCO_PERSON_CLASS_ID
         else:
-            mask = np.ones(len(detections), dtype=bool)
+            mask = np.zeros(len(detections), dtype=bool)
 
         if detections.confidence is not None:
             mask = mask & (np.asarray(detections.confidence) >= self.conf)
@@ -181,14 +184,12 @@ class _KalmanBoxFilter:
 
         proj_mean = self._update_mat @ mean
         proj_cov = self._update_mat @ covariance @ self._update_mat.T + innovation_cov
+        reg_proj_cov = proj_cov + 1e-6 * np.eye(4, dtype=np.float64)
 
-        kalman_gain = np.linalg.solve(
-            proj_cov + 1e-6 * np.eye(4, dtype=np.float64),
-            self._update_mat @ covariance,
-        ).T
+        kalman_gain = np.linalg.solve(reg_proj_cov, self._update_mat @ covariance).T
         innovation = measurement - proj_mean
         new_mean = mean + kalman_gain @ innovation
-        new_cov = covariance - kalman_gain @ proj_cov @ kalman_gain.T
+        new_cov = covariance - kalman_gain @ reg_proj_cov @ kalman_gain.T
         return new_mean, new_cov
 
 
@@ -242,9 +243,10 @@ class _Track:
 class ByteTrack:
     """Two-stage ByteTrack multi-object tracker operating on ``sv.Detections``.
 
-    ``supervision>=0.29`` (required by ``rfdetr>=1.12``) removed ``sv.ByteTrack``; this
-    self-contained implementation preserves the ``update_with_detections`` interface
-    using NumPy and SciPy without adding non-headless OpenCV dependencies.
+    ``supervision>=0.31`` removed ``sv.ByteTrack`` (deprecated in ``0.28``), while
+    Roboflow's ``trackers`` package pulls in non-headless ``opencv-python`` and (in
+    ``2.7.1+``) conflicts with ``rfdetr``'s ``pyDeprecate<0.10`` pin. This self-contained
+    implementation preserves ``update_with_detections`` using NumPy and SciPy.
     """
 
     def __init__(
@@ -284,7 +286,7 @@ class ByteTrack:
         matched_tracks: set[int] = set()
         matched_dets: set[int] = set()
         for r, c in zip(row_ind, col_ind, strict=True):
-            if cost[r, c] <= max_cost:
+            if cost[r, c] <= max_cost and cost[r, c] < 1.0:
                 matches.append((int(r), int(c)))
                 matched_tracks.add(int(r))
                 matched_dets.add(int(c))
@@ -300,9 +302,21 @@ class ByteTrack:
         for track in self._tracked:
             track.mean, track.covariance = self._kf.predict(track.mean, track.covariance)
         for track in self._lost:
+            track.mean[7] = 0.0
             track.mean, track.covariance = self._kf.predict(track.mean, track.covariance)
 
-        if len(detections) == 0:
+        valid_mask = (
+            (
+                np.isfinite(detections.xyxy).all(axis=1)
+                & (detections.xyxy[:, 2] > detections.xyxy[:, 0])
+                & (detections.xyxy[:, 3] > detections.xyxy[:, 1])
+            )
+            if len(detections) > 0
+            else np.array([], dtype=bool)
+        )
+        valid_indices = np.flatnonzero(valid_mask)
+
+        if len(valid_indices) == 0:
             for track in self._tracked:
                 track.state = "lost"
                 self._lost.append(track)
@@ -315,9 +329,10 @@ class ByteTrack:
             return empty
 
         if detections.confidence is not None:
-            scores = np.asarray(detections.confidence, dtype=np.float64)
+            raw_scores = np.asarray(detections.confidence, dtype=np.float64)
+            scores = np.where(valid_mask & np.isfinite(raw_scores), raw_scores, -1.0)
         else:
-            scores = np.ones(len(detections), dtype=np.float64)
+            scores = np.where(valid_mask, 1.0, -1.0)
 
         high_indices = np.flatnonzero(scores >= self.track_activation_threshold)
         low_indices = np.flatnonzero(
@@ -427,7 +442,7 @@ class _CropSampler:
 
     def add(self, crop: np.ndarray) -> None:
         if self._seen % self._stride == 0:
-            self._crops.append(crop)
+            self._crops.append(crop.copy())
             if len(self._crops) >= 2 * self._max_crops:
                 self._crops = self._crops[::2]
                 self._stride *= 2
@@ -521,7 +536,7 @@ def run_video(
                         iy2 = max(0, min(h, int(round(y2))))
                         if ix2 > ix1 and iy2 > iy1:
                             sampler = samplers.setdefault(tid, _CropSampler())
-                            sampler.add(frame[iy1:iy2, ix1:ix2].copy())
+                            sampler.add(frame[iy1:iy2, ix1:ix2])
 
                 if on_frame is not None:
                     on_frame(t, frame, tracked)

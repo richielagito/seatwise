@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
+import av
 import cv2
 import jsonschema
 import numpy as np
@@ -175,7 +176,21 @@ def test_cli_run_smoke(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert day["visits"][0]["table"] == "t1"
     assert day["visits"][0]["seated_s"] >= 2.0
 
-    # Annotated MP4 is readable and preserves frame dimensions.
+    # Annotated MP4 is browser-playable H.264 (avc1, yuv420p, +faststart) and preserves dimensions.
+    raw_mp4 = mp4_path.read_bytes()
+    assert b"avc1" in raw_mp4
+    moov_pos = raw_mp4.find(b"moov")
+    mdat_pos = raw_mp4.find(b"mdat")
+    assert 0 <= moov_pos < mdat_pos
+
+    with av.open(str(mp4_path)) as container:
+        video_streams = [s for s in container.streams if s.type == "video"]
+        assert len(video_streams) == 1
+        vstream = video_streams[0]
+        assert vstream.codec_context.name == "h264"
+        assert vstream.codec_context.pix_fmt == "yuv420p"
+        assert (vstream.width, vstream.height) == (320, 240)
+
     cap = cv2.VideoCapture(str(mp4_path))
     try:
         assert cap.isOpened()
@@ -504,3 +519,85 @@ def test_cli_run_rejects_invalid_flags_before_video(
     exit_code = cli.main(base)
     assert exit_code == 1
     assert "seatwise: error:" in capsys.readouterr().err
+
+
+def test_annotator_pads_odd_dimensions_for_h264_yuv420p(tmp_path: Path) -> None:
+    cfg = CameraConfig(
+        name="cam-odd",
+        frame_size=(321, 241),
+        entrance=None,
+        tables=[],
+    )
+    out_mp4 = tmp_path / "odd.mp4"
+    with Annotator(cfg, out_mp4, fps=5.0) as annotator:
+        frame = np.full((241, 321, 3), 30, dtype=np.uint8)
+        annotator.write(0.0, frame, sv.Detections.empty())
+        annotator.write(0.2, frame, sv.Detections.empty())
+
+    with av.open(str(out_mp4)) as container:
+        vstream = container.streams.video[0]
+        assert vstream.codec_context.name == "h264"
+        assert vstream.codec_context.pix_fmt == "yuv420p"
+        assert (vstream.width, vstream.height) == (322, 242)
+
+
+def test_bytetrack_stage2_low_conf_coasting_and_no_id_reuse() -> None:
+    tracker = ByteTrack(frame_rate=30.0, lost_track_buffer=20)
+
+    # Frame 1: high-conf detection starts track 1 (h = 100).
+    d1 = sv.Detections(
+        xyxy=np.array([[100.0, 100.0, 140.0, 200.0]], dtype=np.float32),
+        confidence=np.array([0.9], dtype=np.float32),
+    )
+    r1 = tracker.update_with_detections(d1)
+    assert list(r1.tracker_id) == [1]
+
+    # Frame 2: low-conf detection (0.15 < 0.25) keeps active track 1 alive via Stage 2,
+    # with a sharp symmetric height drop (cy=150, h=60 -> negative vh before occlusion).
+    d2 = sv.Detections(
+        xyxy=np.array([[100.0, 120.0, 140.0, 180.0]], dtype=np.float32),
+        confidence=np.array([0.15], dtype=np.float32),
+    )
+    r2 = tracker.update_with_detections(d2)
+    assert list(r2.tracker_id) == [1]
+
+    # Frames 3-17 (15 lost frames <= 20): vh is zeroed while lost so box does not collapse,
+    # allowing Track 1 to recover on Frame 18.
+    for _ in range(15):
+        tracker.update_with_detections(sv.Detections.empty())
+    d_recover = sv.Detections(
+        xyxy=np.array([[100.0, 120.0, 140.0, 180.0]], dtype=np.float32),
+        confidence=np.array([0.92], dtype=np.float32),
+    )
+    r_recover = tracker.update_with_detections(d_recover)
+    assert list(r_recover.tracker_id) == [1]
+
+    # Exceed lost_track_buffer=20 (22 empty frames): track 1 expires and new ID 2 is issued.
+    for _ in range(22):
+        tracker.update_with_detections(sv.Detections.empty())
+    r_new = tracker.update_with_detections(d_recover)
+    assert list(r_new.tracker_id) == [2]
+
+
+def test_run_video_variable_sampling_timestamps_and_crop_clipping(tmp_path: Path) -> None:
+    video_path = _write_synthetic_video(
+        tmp_path / "var.mp4", width=160, height=120, fps=10.0, duration_s=2.0, include_person=False
+    )
+
+    class _OutOfBoundsDetector:
+        def __call__(self, frame: np.ndarray) -> sv.Detections:
+            return sv.Detections(
+                xyxy=np.array([[-25.0, -15.0, 40.0, 150.0]], dtype=np.float32),
+                confidence=np.array([0.9], dtype=np.float32),
+                class_id=np.array([1], dtype=int),
+            )
+
+    obs_sub, crops_sub = run_video(video_path, _OutOfBoundsDetector(), fps_sampled=2.0)
+    assert [round(o.t, 4) for o in obs_sub] == [0.0, 0.5, 1.0, 1.5]
+    tid = obs_sub[0].track_id
+    assert all(c.shape == (120, 40, 3) for c in crops_sub[tid])
+
+    obs_over, _ = run_video(video_path, _OutOfBoundsDetector(), fps_sampled=25.0)
+    assert len(obs_over) == 20
+    assert obs_over[0].t == pytest.approx(0.0)
+    assert obs_over[-1].t == pytest.approx(1.9)

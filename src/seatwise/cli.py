@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.metadata
+import math
 import re
 import sys
 from collections.abc import Sequence
@@ -196,7 +197,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
         weights_dir=args.weights_dir,
     )
 
-    effective_fps = min(video_fps, args.fps) if video_fps > 0 else args.fps
+    effective_fps = (
+        min(video_fps, args.fps) if math.isfinite(video_fps) and video_fps > 0 else args.fps
+    )
     annotator: Annotator | None = None
     if not args.no_video:
         annotator = Annotator(
