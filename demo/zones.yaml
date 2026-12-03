@@ -1,0 +1,73 @@
+name: Minimalist Bistro - Main Room
+frame_size:
+- 1280
+- 720
+entrance:
+  a:
+  - 605.0
+  - 220.0
+  b:
+  - 705.0
+  - 220.0
+  inside: 1
+tables:
+- id: t1
+  label: Table 1
+  seats: 4
+  polygon:
+  - - 665.0
+    - 200.0
+  - - 880.0
+    - 200.0
+  - - 895.0
+    - 295.0
+  - - 665.0
+    - 295.0
+- id: t2
+  label: Table 2
+  seats: 2
+  polygon:
+  - - 635.0
+    - 300.0
+  - - 910.0
+    - 300.0
+  - - 935.0
+    - 395.0
+  - - 635.0
+    - 395.0
+- id: t3
+  label: Table 3
+  seats: 2
+  polygon:
+  - - 635.0
+    - 400.0
+  - - 955.0
+    - 400.0
+  - - 990.0
+    - 505.0
+  - - 635.0
+    - 505.0
+- id: t4
+  label: Table 4
+  seats: 4
+  polygon:
+  - - 610.0
+    - 510.0
+  - - 1020.0
+    - 510.0
+  - - 1095.0
+    - 715.0
+  - - 610.0
+    - 715.0
+- id: bar
+  label: Bar counter
+  seats: 4
+  polygon:
+  - - 380.0
+    - 190.0
+  - - 575.0
+    - 190.0
+  - - 530.0
+    - 440.0
+  - - 350.0
+    - 440.0
