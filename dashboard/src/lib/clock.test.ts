@@ -64,8 +64,12 @@ describe("liveCounters", () => {
   })
 
   it("computes live counters matching mid-day state", () => {
-    const counters = liveCounters(sampleDay, "12:31:31")
-    expect(counters.entriesSoFar).toBe(67)
+    const clock = "12:31:31"
+    const counters = liveCounters(sampleDay, clock)
+    const expectedEntries = sampleDay.visits.filter(
+      (v) => v.enter <= clock
+    ).length
+    expect(counters.entriesSoFar).toBe(expectedEntries)
     expect(counters.inStore).toBe(sampleDay.occupancy.series[18].people)
     expect(counters.seated).toBe(sampleDay.occupancy.series[18].seated)
     expect(counters.tablesTaken).toBe(

@@ -17,6 +17,7 @@ weights/
 data/
 runs/
 *.mp4
+!dashboard/public/video/annotated.mp4
 *.mov
 *.avi
 *.mkv

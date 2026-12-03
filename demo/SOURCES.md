@@ -26,7 +26,7 @@ uv run seatwise run data/demo.mp4 \
   --out runs/demo \
   --date 2026-11-28 \
   --clock-start 12:00:00 \
-  --fps 12 \
+  --fps 10 \
   --seated-threshold 2 \
   --min-visit 1 \
   --conf 0.35 \
