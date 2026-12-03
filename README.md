@@ -38,7 +38,11 @@ Point Seatwise at a recorded fixed-camera video and a YAML file of your entrance
 The `dashboard/` app is a static Vite + React + TypeScript + shadcn/ui interface that reads only `public/data/day.json` — no backend server required.
 
 <p align="center">
-  <img src="docs/media/dashboard-desktop-light.png" alt="Seatwise dashboard showing annotated video preview, KPI cards, hourly traffic chart, visit length histogram, table occupancy heatmap, and visits table" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/dashboard-desktop-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/dashboard-desktop-light.png" />
+    <img src="docs/media/dashboard-desktop-light.png" alt="Seatwise dashboard showing annotated video preview, KPI cards, hourly traffic chart, visit length histogram, table occupancy heatmap, and visits table" width="100%" />
+  </picture>
 </p>
 
 > **About the bundled demo data:** The annotated video and its live counters come from running Seatwise on the real 15-second stock demo clip. Because that clip covers ~30 minutes of lunch service, the full-day charts (08:00–20:00) in `dashboard/public/data/day.json` are a clearly labelled **sample day** (`meta.sample_day: true`) generated from the real clip run via [`scripts/make_sample_day.py`](scripts/make_sample_day.py).
@@ -147,7 +151,7 @@ flowchart LR
   A --> UI
 ```
 
-The analytics core (`config.py`, `geometry.py`, `events.py`, `reid.py`, `metrics.py`, `export.py`) is pure Python and unit-tested on synthetic tracks without model weights or a GPU. See [`docs/how-it-works.md`](docs/how-it-works.md) for a stage-by-stage walkthrough.
+The analytics core (`config.py`, `geometry.py`, `events.py`, `reid.py`, `metrics.py`, `export.py`) runs without model weights or a GPU and is unit-tested on synthetic tracks. See [`docs/how-it-works.md`](docs/how-it-works.md) for a stage-by-stage walkthrough.
 
 ## Output format
 
@@ -196,7 +200,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup and test co
 ## Credits
 
 - [RF-DETR](https://github.com/roboflow/rf-detr) (Apache-2.0) for person detection
-- [Roboflow supervision](https://github.com/roboflow/supervision) (MIT) for ByteTrack tracking and detection utilities
+- [Roboflow supervision](https://github.com/roboflow/supervision) (MIT) for detection, NMS, and frame annotation utilities, paired with [ByteTrack](https://arxiv.org/abs/2110.06864) multi-object tracking
 - [shadcn/ui](https://ui.shadcn.com) and [Recharts](https://recharts.org) for the static dashboard
 - Demo footage: *"Customers in a minimalist style restaurant"* via [Mixkit](https://mixkit.co/free-stock-video/customers-in-a-minimalist-style-restaurant-4385/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree) (full details and reproduction commands in [`demo/SOURCES.md`](demo/SOURCES.md))
 

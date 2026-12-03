@@ -28,7 +28,7 @@ The detector conforms to a minimal `Detector` protocol (`frame -> sv.Detections`
 
 ### 3. Multi-Object Tracking (`vision.py`)
 
-Detections are passed to `sv.ByteTrack` (via Roboflow `supervision`, MIT) to assign persistent `track_id` values across sampled frames. For each track, Seatwise records:
+Detections (`sv.Detections` via Roboflow `supervision`, MIT) are passed to `seatwise.vision.ByteTrack` — a self-contained NumPy + SciPy two-stage ByteTrack tracker — to assign persistent `track_id` values across sampled frames. For each track, Seatwise records:
 
 - `Observation(t, track_id, bbox)` timestamps in seconds from video start.
 - Up to 10 evenly spaced person crops (used later for torso-appearance matching and discarded in memory — never written to disk).
@@ -57,7 +57,7 @@ This is intentionally lightweight and transparent: clothing colour histograms wo
 
 ### 6. Metrics and Export (`metrics.py`, `export.py`)
 
-`build_day()` maps track timestamps onto wall-clock times using `--date` and `--clock-start` (plus `--video-speed` for time-lapse clips) and produces the `day.json` structure validated by `tests/fixtures/day.schema.json`:
+`build_day()` maps track timestamps onto wall-clock times using `--date` and `--clock-start` (recording `--video-speed` in `meta.video.speed` for time-lapse playback) and produces the `day.json` structure validated by `tests/fixtures/day.schema.json`:
 
 - `summary`: entries, exits, `≈` unique customers, average and median visit duration, average seated duration, seated share, busiest hour, peak occupancy, and overall table utilization.
 - `hourly`: per-hour entries, exits, average occupancy, and max occupancy.

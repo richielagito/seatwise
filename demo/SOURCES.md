@@ -12,9 +12,9 @@
 
 ## Time-Lapse Parameter Notes
 
-Because the source clip is a 15.0 s time-lapse compressing roughly 30 minutes of lunch service (~120x real time):
+Because the source clip is a 15.0 s time-lapse compressing roughly 30 minutes of lunch service (~120x normal speed):
 
-- `--seated-threshold 2`: 2 seconds of video corresponds to ~4 minutes of real-world dining time, whereas the default 60 s real-time threshold would exceed the entire 15 s clip.
+- `--seated-threshold 2`: 2 seconds of video corresponds to ~4 minutes of real-world dining time, whereas the default 60 s normal-speed threshold would exceed the entire 15 s clip.
 - `--video-speed 120`: records the time-lapse speed multiplier in `day.json` (`meta.video.speed`), so playing the 15 s clip advances the dashboard wall clock from `12:00:00` to `12:30:00` across two 15-minute occupancy bins.
 - `--nms-iou 0.5`: suppresses duplicate overlapping RF-DETR person detections at `--conf 0.35` while retaining backlit doorway detections.
 
