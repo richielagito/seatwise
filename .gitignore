@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Seatwise artifacts (weights, footage, outputs)
+weights/
+data/
+runs/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.sqlite
+*.db
+
+# Dashboard (future)
+dashboard/node_modules/
+dashboard/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.env
