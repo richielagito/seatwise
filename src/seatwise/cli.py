@@ -27,7 +27,7 @@ def _package_version() -> str:
     try:
         return importlib.metadata.version("seatwise")
     except importlib.metadata.PackageNotFoundError:
-        return "0.0.1"
+        return "0.1.0"
 
 
 def _validate_date(raw: str) -> str:
