@@ -118,6 +118,11 @@ export function App() {
 
   const day = state.status === "ready" ? state.day : null
 
+  useEffect(() => {
+    const venue = day?.meta.venue?.trim()
+    document.title = venue ? `${venue} · Seatwise` : "Seatwise"
+  }, [day?.meta.venue])
+
   return (
     <TooltipProvider delayDuration={150}>
       <div className="mx-auto max-w-[1400px] px-4 pb-8 sm:px-6 sm:pb-12">

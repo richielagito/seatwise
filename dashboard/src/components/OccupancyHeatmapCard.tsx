@@ -38,7 +38,7 @@ export function OccupancyHeatmapCard({
     return result
   }, [numSlots, binMinutes, openSeconds])
 
-  const minGridWidth = Math.max(720, 152 + numSlots * 12)
+  const minGridWidth = Math.max(720, 168 + numSlots * 12)
 
   return (
     <Card className="col-span-12 gap-0 p-4 sm:p-5">
@@ -79,7 +79,7 @@ export function OccupancyHeatmapCard({
             <div
               className="grid items-center gap-[2px] tabular-nums"
               style={{
-                gridTemplateColumns: `96px repeat(${numSlots}, minmax(10px, 1fr)) 52px`,
+                gridTemplateColumns: `112px repeat(${numSlots}, minmax(10px, 1fr)) 52px`,
                 minWidth: `${minGridWidth}px`,
               }}
             >

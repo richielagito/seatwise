@@ -13,7 +13,7 @@
       "license": "Mixkit Stock Video Free License"
     },
     "pipeline": {
-      "version": "0.0.1",
+      "version": "0.1.0",
       "detector": "RF-DETR base",
       "tracker": "ByteTrack",
       "reid": "HSV histogram",

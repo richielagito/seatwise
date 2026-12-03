@@ -192,12 +192,16 @@ export function FootageCard({ day }: FootageCardProps) {
           </svg>
         )}
 
-        <span className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center rounded bg-black/55 px-[7px] py-[3px] font-mono text-[11px] font-medium tracking-[0.02em] text-white">
+        <span
+          className={`pointer-events-none absolute left-2.5 inline-flex max-w-[calc(100%-1.25rem)] items-center truncate rounded bg-black/55 px-[7px] py-[3px] font-mono text-[11px] font-medium tracking-[0.02em] text-white ${
+            videoUnavailable ? "top-2.5" : "bottom-2.5"
+          }`}
+        >
           <span
-            className="animate-rec-blink mr-1.5 inline-block size-[7px] rounded-full bg-rec"
+            className="animate-rec-blink mr-1.5 inline-block size-[7px] shrink-0 rounded-full bg-rec"
             aria-hidden="true"
           />
-          {day.meta.camera.toUpperCase()}
+          <span className="truncate">{day.meta.camera.toUpperCase()}</span>
         </span>
 
         <span className="pointer-events-none absolute top-2.5 right-2.5 rounded bg-black/55 px-[7px] py-[3px] font-mono text-[11px] font-medium tracking-[0.02em] text-white tabular-nums">

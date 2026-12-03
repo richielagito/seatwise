@@ -45,7 +45,7 @@ export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
           <Video className="size-4" strokeWidth={2} />
         </div>
         <h1 className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">
-          Cafe CCTV Analytics
+          Seatwise
         </h1>
       </div>
 
@@ -53,26 +53,47 @@ export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
         <>
           <Badge
             variant="outline"
-            className="h-6 rounded-full border-border px-2 font-mono text-xs font-normal text-muted-foreground"
+            className="h-auto min-h-6 max-w-full shrink rounded-full border-border px-2.5 py-0.5 font-mono text-xs font-normal whitespace-normal text-muted-foreground sm:whitespace-nowrap"
           >
             {meta.camera} · {meta.date} · {meta.open}–{meta.close}
           </Badge>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <a
-                href={meta.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden h-6 items-center rounded-full border border-border px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+          {meta.source.license.trim() !== "" &&
+            (meta.source.url.trim() !== "" ? (
+              meta.source.title.trim() !== "" ? (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <a
+                      href={meta.source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hidden h-6 items-center rounded-full border border-border px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+                    >
+                      Footage: {meta.source.license}
+                    </a>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    <p>{meta.source.title}</p>
+                  </TooltipContent>
+                </Tooltip>
+              ) : (
+                <a
+                  href={meta.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden h-6 items-center rounded-full border border-border px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+                >
+                  Footage: {meta.source.license}
+                </a>
+              )
+            ) : (
+              <Badge
+                variant="outline"
+                className="hidden h-6 rounded-full border-border px-2 text-xs font-normal text-muted-foreground sm:inline-flex"
               >
                 Footage: {meta.source.license}
-              </a>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>{meta.source.title}</p>
-            </TooltipContent>
-          </Tooltip>
+              </Badge>
+            ))}
 
           {meta.sample_day && (
             <Badge
