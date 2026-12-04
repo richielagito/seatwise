@@ -36,8 +36,8 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
   return (
-    <header className="mb-6 flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border py-3 sm:py-0">
-      <div className="flex items-center gap-3">
+    <header className="mb-6 flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border py-3">
+      <div className="order-1 flex items-center gap-3">
         <div
           className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
           aria-hidden="true"
@@ -49,8 +49,43 @@ export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
         </h1>
       </div>
 
+      <div className="order-2 ml-auto flex items-center gap-2 sm:gap-3 min-[1240px]:order-3">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onToggleTheme}
+          aria-label="Toggle theme"
+          className="h-9 rounded-lg border-border bg-transparent px-3 text-[13px] font-medium shadow-none hover:bg-muted sm:h-8"
+        >
+          {theme === "dark" ? (
+            <Sun className="size-3.5" aria-hidden="true" />
+          ) : (
+            <Moon className="size-3.5" aria-hidden="true" />
+          )}
+          <span>Theme</span>
+        </Button>
+
+        <Button
+          variant="outline"
+          size="sm"
+          asChild
+          className="hidden h-8 rounded-lg border-border bg-transparent px-3 text-[13px] font-medium shadow-none hover:bg-muted sm:inline-flex"
+        >
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository"
+          >
+            <GitHubIcon className="size-3.5" />
+            <span>GitHub</span>
+          </a>
+        </Button>
+      </div>
+
       {meta && (
-        <>
+        <div className="order-3 flex w-full flex-wrap items-center gap-x-2.5 gap-y-2 min-[1240px]:order-2 min-[1240px]:w-auto">
           <Badge
             variant="outline"
             className="h-auto min-h-6 max-w-full shrink rounded-full border-border px-2.5 py-0.5 font-mono text-xs font-normal whitespace-normal text-muted-foreground sm:whitespace-nowrap"
@@ -107,45 +142,8 @@ export function HeaderBar({ meta, theme, onToggleTheme }: HeaderBarProps) {
               Sample day · charts simulated from the demo clip
             </Badge>
           )}
-        </>
+        </div>
       )}
-
-      <div className="hidden flex-1 sm:block" />
-
-      <div className="flex items-center gap-2 sm:gap-3">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onToggleTheme}
-          aria-label="Toggle theme"
-          className="h-8 rounded-lg border-border bg-transparent px-3 text-[13px] font-medium shadow-none hover:bg-muted"
-        >
-          {theme === "dark" ? (
-            <Sun className="size-3.5" aria-hidden="true" />
-          ) : (
-            <Moon className="size-3.5" aria-hidden="true" />
-          )}
-          <span>Theme</span>
-        </Button>
-
-        <Button
-          variant="outline"
-          size="sm"
-          asChild
-          className="hidden h-8 rounded-lg border-border bg-transparent px-3 text-[13px] font-medium shadow-none hover:bg-muted sm:inline-flex"
-        >
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub repository"
-          >
-            <GitHubIcon className="size-3.5" />
-            <span>GitHub</span>
-          </a>
-        </Button>
-      </div>
     </header>
   )
 }

@@ -1,12 +1,16 @@
 export function formatDuration(seconds: number): string {
-  if (seconds <= 0) return "0m"
-  if (seconds >= 3600) {
-    const hours = Math.floor(seconds / 3600)
-    const minutes = Math.round((seconds % 3600) / 60)
-    if (minutes === 60) return `${hours + 1}h 0m`
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0m"
+  if (seconds < 60) {
+    const wholeSeconds = Math.max(1, Math.round(seconds))
+    return wholeSeconds === 60 ? "1m" : `${wholeSeconds}s`
+  }
+  const totalMinutes = Math.round(seconds / 60)
+  if (totalMinutes >= 60) {
+    const hours = Math.floor(totalMinutes / 60)
+    const minutes = totalMinutes % 60
     return `${hours}h ${minutes}m`
   }
-  return `${Math.round(seconds / 60)}m`
+  return `${totalMinutes}m`
 }
 
 export function formatSeatedThreshold(seconds: number): string {

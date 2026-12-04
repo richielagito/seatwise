@@ -1,4 +1,4 @@
-﻿# Cafe CCTV Analytics â€” Design (draft, 2026-12-03)
+# Cafe CCTV Analytics — Design (draft, 2026-12-03)
 
 Repo: richielagito/seatwise (public, MIT). Dashboard: shadcn (owner confirmed over Streamlit).
 
