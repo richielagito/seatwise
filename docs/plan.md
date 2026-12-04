@@ -8,11 +8,11 @@
 
 **Tech Stack:** Python 3.11+, uv, `rfdetr` (Apache-2.0), `supervision` (MIT), OpenCV (`opencv-python-headless`), NumPy, PyYAML, pytest, ruff. Dashboard: Vite, React, TypeScript, Tailwind v4, shadcn/ui, Recharts, Vitest. GitHub Actions CI.
 
-**Spec:** `C:\Users\Hoky Lagito\.orca\bots\portfolio-lead\projects\cafe-cctv\design.md` (copied into the repo as `docs/design.md` in Task 1). Dashboard spec: `C:\Users\Hoky Lagito\.orca\bots\design\projects\cafe-cctv\DESIGN.md` plus `mock.html` and `sample-data.json` (copied into `docs/dashboard/` in Task 8).
+**Spec:** [`docs/design.md`](design.md) (copied into the repo as `docs/design.md` in Task 1). Dashboard spec: [`docs/dashboard/DESIGN.md`](dashboard/DESIGN.md) plus `mock.html` and `sample-data.json` (copied into `docs/dashboard/` in Task 8).
 
 ## Global Constraints
 
-- Repo `richielagito/seatwise`, public, MIT license. Local path `C:\Users\Hoky Lagito\vscode\seatwise`.
+- Repo `richielagito/seatwise`, public, MIT license.
 - Every commit message ends with `Co-Authored-By: Richie Lagito <richielagito1@gmail.com>` (keep any AI co-author line too).
 - No AGPL dependencies (no `ultralytics`). Check the license of every new dependency before adding it.
 - No facial recognition, no face crops stored. Re-identification uses body appearance only.

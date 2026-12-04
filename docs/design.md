@@ -52,7 +52,7 @@ Also a tiny zone-drawing helper (click points on first frame) so others can conf
 - CI on GitHub Actions: lint (ruff), tests, dashboard build.
 
 ## Dashboard design (Pinch, 2026-12-03)
-Folder: C:\Users\Hoky Lagito\.orca\bots\design\projects\cafe-cctv (DESIGN.md spec, mock.html, sample-data.json + gen-sample.mjs, screenshots). "Control-room calm": shadcn neutral, monochrome UI, amber for data only, dark default, single page. Dashboard reads public/data/day.json; the pipeline's JSON export must match the TS type in DESIGN.md section 6 (video.clock_start required). Show the owner DESIGN.md before it goes into the repo.
+Folder: docs/dashboard/ (DESIGN.md spec, mock.html, sample-data.json + gen-sample.mjs, screenshots). "Control-room calm": shadcn neutral, monochrome UI, amber for data only, dark default, single page. Dashboard reads public/data/day.json; the pipeline's JSON export must match the TS type in DESIGN.md section 6 (video.clock_start required). Show the owner DESIGN.md before it goes into the repo.
 
 ## Left to the builder
 Exact ReID model choice, frame rate defaults, package layout (uv/pyproject), dashboard page structure (Pinch's design), demo footage selection.
